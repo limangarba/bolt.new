@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L'IA au cabinet — Smart Expertise</title>
+<meta name="description" content="Le guide pratique de l'IA pour les fiscalistes, comptables et responsables RH au Niger. Gagnez du temps sans compromettre la confidentialité de vos clients.">
+<style>
+  :root{
+    --ink:#14213d; --muted:#5b6475; --line:#e3e6ec; --bg:#fbfaf7; --card:#ffffff;
+    --brand:#0f5b4f; --brand-2:#13786a; --accent:#d98e04; --red:#b42318; --green:#127a3d;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:Georgia,"Times New Roman",serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:17px}
+  h1,h2,h3,.sans{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+  h1{font-size:clamp(1.9rem,5vw,3rem);line-height:1.15;margin:.4em 0 .5em;letter-spacing:-.01em}
+  h2{font-size:clamp(1.45rem,3.5vw,2.1rem);line-height:1.2;margin:0 0 .6em}
+  h3{font-size:1.1rem;margin:.2em 0 .4em}
+  p{margin:0 0 1em}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  section{padding:64px 0;border-bottom:1px solid var(--line)}
+  .eyebrow{font-family:"Segoe UI",system-ui,sans-serif;text-transform:uppercase;letter-spacing:.12em;font-size:.78rem;font-weight:700;color:var(--brand)}
+  .lead{font-size:1.15rem;color:var(--muted);max-width:640px}
+  .btn{display:inline-block;font-family:"Segoe UI",system-ui,sans-serif;font-weight:700;background:var(--brand);color:#fff;text-decoration:none;padding:16px 26px;border-radius:10px;font-size:1.05rem;transition:background .15s}
+  .btn:hover{background:var(--brand-2)}
+  .btn small{font-weight:500;opacity:.85}
+  .reassure{font-family:"Segoe UI",system-ui,sans-serif;font-size:.85rem;color:var(--muted);margin-top:12px}
+  .grid{display:grid;gap:20px}
+  @media(min-width:760px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+  /* hero */
+  .hero{padding:56px 0 64px;background:linear-gradient(180deg,#eef5f2 0%,var(--bg) 100%)}
+  .hero-grid{display:grid;gap:36px;align-items:center}
+  @media(min-width:860px){.hero-grid{grid-template-columns:1.25fr .75fr}}
+  .book{aspect-ratio:3/4;max-width:300px;margin:0 auto;border-radius:6px 14px 14px 6px;background:linear-gradient(135deg,var(--brand) 0%,#0a3d35 100%);color:#fff;padding:30px 26px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:18px 22px 40px rgba(15,91,79,.28),inset 8px 0 0 rgba(0,0,0,.18)}
+  .book .t{font-family:"Segoe UI",system-ui,sans-serif;font-weight:800;font-size:2rem;line-height:1.05}
+  .book .s{font-size:.95rem;opacity:.9;margin-top:10px}
+  .book .a{font-family:"Segoe UI",system-ui,sans-serif;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;border-top:1px solid rgba(255,255,255,.35);padding-top:12px}
+  .stats{display:flex;flex-wrap:wrap;gap:12px 28px;margin:22px 0 26px;font-family:"Segoe UI",system-ui,sans-serif;font-size:.92rem}
+  .stats b{display:block;font-size:1.5rem;color:var(--brand)}
+  /* avant/après */
+  .ba .card h3{font-family:"Segoe UI",system-ui,sans-serif}
+  .tag{display:inline-block;font-family:"Segoe UI",system-ui,sans-serif;font-size:.75rem;font-weight:700;padding:3px 10px;border-radius:99px;margin-bottom:10px}
+  .tag.bad{background:#fde8e6;color:var(--red)} .tag.good{background:#e3f4ea;color:var(--green)}
+  .prompt{font-family:Consolas,Menlo,monospace;font-size:.86rem;background:#f4f5f7;border-radius:8px;padding:12px 14px;margin:8px 0 12px;white-space:pre-wrap}
+  .verdict{font-family:"Segoe UI",system-ui,sans-serif;font-size:.9rem;color:var(--muted)}
+  /* objections */
+  .quotes{display:grid;gap:14px}
+  @media(min-width:760px){.quotes{grid-template-columns:repeat(3,1fr)}}
+  .quote{background:#fff;border-left:4px solid var(--accent);padding:16px 18px;border-radius:0 10px 10px 0;font-style:italic}
+  /* feux */
+  .light{display:flex;gap:14px;align-items:flex-start}
+  .dot{flex:0 0 16px;height:16px;border-radius:50%;margin-top:6px}
+  /* chapitres */
+  ol.toc{list-style:none;padding:0;margin:0;counter-reset:c}
+  ol.toc li{display:grid;grid-template-columns:52px 1fr;gap:8px;padding:14px 0;border-bottom:1px dashed var(--line)}
+  ol.toc li::before{counter-increment:c;content:counter(c,decimal-leading-zero);font-family:"Segoe UI",system-ui,sans-serif;font-weight:800;color:var(--brand);font-size:1.2rem}
+  ol.toc b{font-family:"Segoe UI",system-ui,sans-serif}
+  ol.toc span{display:block;color:var(--muted);font-size:.95rem}
+  /* tabs */
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+  .tabs button{font-family:"Segoe UI",system-ui,sans-serif;border:1px solid var(--line);background:#fff;padding:9px 14px;border-radius:99px;cursor:pointer;font-size:.92rem;color:var(--ink)}
+  .tabs button[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .panel{display:none}.panel.on{display:block}
+  .panel ul{margin:.4em 0 0;padding-left:1.2em}
+  /* offre */
+  .offer{background:var(--ink);color:#fff;border-radius:18px;padding:34px 26px}
+  .offer h2{color:#fff}
+  .offer table{width:100%;border-collapse:collapse;font-family:"Segoe UI",system-ui,sans-serif;font-size:.95rem;margin:10px 0 22px}
+  .offer td{padding:12px 4px;border-bottom:1px solid rgba(255,255,255,.15);vertical-align:top}
+  .offer td:last-child{text-align:right;white-space:nowrap;color:#c8d3e6}
+  .offer .price{font-family:"Segoe UI",system-ui,sans-serif;font-size:2.6rem;font-weight:800;color:#fff}
+  .offer .btn{background:var(--accent);color:#1b1300}
+  .offer .btn:hover{background:#efa20d}
+  .offer .reassure{color:#c8d3e6}
+  .pro{margin-top:18px;padding-top:18px;border-top:1px solid rgba(255,255,255,.15);font-family:"Segoe UI",system-ui,sans-serif;font-size:.95rem;color:#dfe6f2}
+  /* faq */
+  details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:10px}
+  summary{cursor:pointer;font-family:"Segoe UI",system-ui,sans-serif;font-weight:700}
+  details p{margin:.8em 0 0;color:var(--muted)}
+  .notfor li{margin-bottom:.6em}
+  footer{padding:40px 0 90px;font-family:"Segoe UI",system-ui,sans-serif;font-size:.88rem;color:var(--muted)}
+  .sticky{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-family:"Segoe UI",system-ui,sans-serif;z-index:10}
+  .sticky .btn{padding:11px 18px;font-size:.95rem}
+  @media(min-width:860px){.sticky{display:none}footer{padding-bottom:40px}}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Guide numérique · Smart Expertise</div>
+      <h1>L'IA au cabinet : gagnez 5 heures par semaine sans exposer les données de vos clients.</h1>
+      <p class="lead">Notes fiscales, contrôle de paie, rapports aux bailleurs, notes annexes SYSCOHADA. Apprenez à confier le travail de rédaction à l'IA, et à garder pour vous le contrôle et la signature.</p>
+      <div class="stats">
+        <div><b>13</b>chapitres pratiques</div>
+        <div><b>30</b>prompts métier prêts à copier</div>
+        <div><b>100 %</b>contexte nigérien</div>
+      </div>
+      <a class="btn" href="#offre">Je veux le guide <small>· 5 000 F CFA</small></a>
+      <div class="reassure">Paiement unique · Mobile Money · Accès immédiat sur téléphone</div>
+    </div>
+    <div class="book" aria-label="Couverture du guide">
+      <div>
+        <div class="t">L'IA au cabinet</div>
+        <div class="s">Le guide pratique du fiscaliste, du comptable et du RH au Niger</div>
+      </div>
+      <div class="a">Harouna Garba Liman<br>Smart Expertise</div>
+    </div>
+  </div>
+</header>
+
+<!-- AVANT / APRES -->
+<section class="ba">
+  <div class="wrap">
+    <div class="eyebrow">Avant · Après</div>
+    <h2>La même question. Deux résultats opposés.</h2>
+    <p class="lead">Toute la différence tient à la façon de formuler la demande. C'est l'objet du chapitre 3.</p>
+    <div class="grid g2">
+      <div class="card">
+        <span class="tag bad">Ce que tout le monde écrit</span>
+        <div class="prompt">Quel est le taux de la retenue sur les prestations de services au Niger ?</div>
+        <p>L'IA répond avec assurance. Un taux, parfois un article. Rien ne garantit que l'un ou l'autre soit exact, ni à jour de la dernière loi de finances.</p>
+        <div class="verdict">Risque : un conseil erroné envoyé au client, sous votre signature.</div>
+      </div>
+      <div class="card">
+        <span class="tag good">Ce que vous écrirez après le chapitre 3</span>
+        <div class="prompt">Tu es fiscaliste. Voici l'article [x] de la loi de finances [année] que je te fournis. Mon client, une SARL de BTP, paie un sous-traitant. Explique l'obligation en 5 lignes. N'invente aucun taux. Écris « À VÉRIFIER » si un point n'est pas couvert par le texte.</div>
+        <p>Une réponse fondée sur <b>votre</b> source, structurée, avec la liste des points à contrôler.</p>
+        <div class="verdict">Résultat : un brouillon fiable en 2 minutes, que vous validez.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OBJECTIONS -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Vous vous reconnaissez ?</div>
+    <h2>Trois raisons d'hésiter. Trois réponses.</h2>
+    <div class="quotes">
+      <div class="quote">« L'IA invente des articles de loi. Je ne peux pas lui faire confiance. »</div>
+      <div class="quote">« Je n'ai pas le droit de mettre les données de mes clients sur Internet. »</div>
+      <div class="quote">« Les formations IA parlent de marketing, pas de DSF ni de CNSS. »</div>
+    </div>
+    <p style="margin-top:24px">Vous avez raison sur les trois points. C'est pour cela que ce guide existe. Il vous apprend à <b>fournir la source</b> plutôt qu'à la demander, à <b>anonymiser</b> avant de coller, et il ne traite que des cas de votre métier : ITS, TVA, CNSS, SYSCOHADA révisé, Code du travail, rapports aux bailleurs.</p>
+  </div>
+</section>
+
+<!-- METHODE -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow">La méthode</div>
+    <h2>Trois outils simples, utilisables dès demain.</h2>
+    <div class="grid g3">
+      <div class="card">
+        <h3>1. La formule RCCF-V</h3>
+        <p>Rôle, Contexte, Consigne, Format, et <b>Vérification</b> : l'IA signale elle-même ce qu'elle n'est pas sûre de savoir.</p>
+      </div>
+      <div class="card">
+        <h3>2. Les feux tricolores des données</h3>
+        <div class="light"><span class="dot" style="background:#127a3d"></span><span>Vert : texte de loi, modèle vierge. Autorisé.</span></div>
+        <div class="light"><span class="dot" style="background:#d98e04"></span><span>Orange : données anonymisées. Après contrôle.</span></div>
+        <div class="light"><span class="dot" style="background:#b42318"></span><span>Rouge : noms, NIF, salaires, RIB. Jamais.</span></div>
+      </div>
+      <div class="card">
+        <h3>3. « Contrôler plutôt que calculer »</h3>
+        <p>On ne fait pas calculer la paie par l'IA. On lui fait construire les formules et les contrôles Excel, qu'on vérifie ensuite.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARCOURS -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Pour votre métier</div>
+    <h2>Ce que vous saurez faire lundi matin.</h2>
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-t="p1">Fiscaliste</button>
+      <button role="tab" aria-selected="false" data-t="p2">Comptable / auditeur</button>
+      <button role="tab" aria-selected="false" data-t="p3">Paie & RH</button>
+      <button role="tab" aria-selected="false" data-t="p4">ONG</button>
+      <button role="tab" aria-selected="false" data-t="p5">Dirigeant</button>
+    </div>
+    <div class="card">
+      <div class="panel on" id="p1"><h3>Fiscaliste et conseiller fiscal</h3><ul><li>Rédiger une note fiscale en 5 parties à partir des textes que vous fournissez.</li><li>Extraire d'une loi de finances les mesures qui touchent un client précis.</li><li>Structurer un projet de réponse à une notification de redressement.</li><li>Construire le calendrier fiscal annuel d'un client et ses rappels WhatsApp.</li></ul></div>
+      <div class="panel" id="p2"><h3>Comptable, chef comptable, auditeur</h3><ul><li>Proposer et justifier une écriture en comptes SYSCOHADA révisé.</li><li>Rédiger les notes annexes à partir d'une balance anonymisée.</li><li>Générer un programme de travail d'audit et un questionnaire de contrôle interne.</li><li>Automatiser un rapprochement bancaire dans Excel.</li></ul></div>
+      <div class="panel" id="p3"><h3>Gestionnaire de paie et responsable RH</h3><ul><li>Concevoir un tableau de contrôle de paie : brut, CNSS, ITS, net.</li><li>Détecter les anomalies d'un mois sur l'autre.</li><li>Préparer un contrôle de la CNSS et un courrier de remise de majorations.</li><li>Rédiger contrats, fiches de poste et procédures disciplinaires conformes au droit nigérien.</li></ul></div>
+      <div class="panel" id="p4"><h3>Responsable administratif et financier d'ONG</h3><ul><li>Clarifier un projet par questions successives, puis bâtir le cadre logique.</li><li>Rédiger le rapport narratif selon le canevas du bailleur.</li><li>Produire un manuel de procédures administratives et financières.</li><li>Préparer un audit de projet financé.</li></ul></div>
+      <div class="panel" id="p5"><h3>Dirigeant de PME</h3><ul><li>Comprendre vos obligations fiscales et sociales en une page.</li><li>Évaluer le coût réel d'un recrutement.</li><li>Reconnaître les fraudes aux faux ordres de virement et aux voix clonées.</li><li>Adopter une charte d'usage de l'IA pour votre équipe.</li></ul></div>
+    </div>
+    <p style="margin-top:22px"><a class="btn" href="#offre">Je commence aujourd'hui <small>· 5 000 F CFA</small></a></p>
+  </div>
+</section>
+
+<!-- SOMMAIRE -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow">À l'intérieur</div>
+    <h2>Le sommaire.</h2>
+    <ol class="toc">
+      <li><div><b>Choisir et installer ses outils</b><span>Les vraies applications, les réglages de confidentialité du premier jour.</span></div></li>
+      <li><div><b>Pourquoi l'IA se trompe</b><span>Les hallucinations et les 3 réflexes du professionnel.</span></div></li>
+      <li><div><b>La méthode RCCF-V</b><span>La formule qui transforme une réponse banale en brouillon fiable.</span></div></li>
+      <li><div><b>Confidentialité et secret professionnel</b><span>Le cadre nigérien, les feux tricolores, l'anonymisation en 4 étapes.</span></div></li>
+      <li><div><b>Fiscalité</b><span>Notes, veille, loi de finances, contentieux.</span></div></li>
+      <li><div><b>Paie et ITS</b><span>Contrôler plutôt que calculer.</span></div></li>
+      <li><div><b>CNSS et obligations sociales</b><span>Calendrier, courriers, préparation des contrôles.</span></div></li>
+      <li><div><b>Droit du travail</b><span>Contrats, procédures disciplinaires, Inspection du travail.</span></div></li>
+      <li><div><b>Comptabilité SYSCOHADA et audit</b><span>Écritures, notes annexes, programmes d'audit.</span></div></li>
+      <li><div><b>RH et management</b><span>Fiches de poste, entretiens annuels, communication interne.</span></div></li>
+      <li><div><b>ONG et associations</b><span>Cadre logique, rapports aux bailleurs, manuels de procédures.</span></div></li>
+      <li><div><b>Industrialiser l'IA au cabinet</b><span>Fiches permanentes, bibliothèque partagée, retour sur investissement.</span></div></li>
+      <li><div><b>Cybersécurité et fraudes</b><span>Faux ordres de virement, voix clonées, double validation.</span></div></li>
+    </ol>
+    <p class="reassure">Plus : plan d'action de 30 jours, dictionnaire sans jargon, checklist de vérification, liste des textes de référence à tenir à jour.</p>
+  </div>
+</section>
+
+<!-- AUTEUR -->
+<section>
+  <div class="wrap grid g2" style="align-items:center">
+    <div>
+      <div class="eyebrow">Qui vous accompagne</div>
+      <h2>Harouna Garba Liman</h2>
+      <p>Consultant en fiscalité, comptabilité, ressources humaines, administration et management, collaborateur du cabinet Smart Consulting. Formateur et enseignant vacataire.</p>
+      <p>J'accompagne au quotidien des entreprises, des ONG et des institutions au Niger dans leurs obligations fiscales, sociales et comptables. Ce guide est né d'une question que me posent mes clients et mes stagiaires : <i>« Comment utiliser l'IA sans faire d'erreur ni trahir la confiance de nos clients ? »</i></p>
+    </div>
+    <div class="card">
+      <h3>Domaines d'intervention</h3>
+      <ul>
+        <li>Fiscalité nigérienne et contentieux</li>
+        <li>Comptabilité SYSCOHADA révisé et audit</li>
+        <li>Paie, CNSS et droit du travail</li>
+        <li>Gouvernance et contrôle interne des ONG</li>
+        <li>Cybersécurité appliquée à la finance</li>
+        <li>Formation professionnelle</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- OFFRE -->
+<section id="offre">
+  <div class="wrap">
+    <div class="offer">
+      <div class="eyebrow" style="color:#f3c25e">L'offre complète</div>
+      <h2>Tout ce que vous recevez aujourd'hui.</h2>
+      <table>
+        <tr><td><b>Le guide « L'IA au cabinet »</b><br>13 chapitres, PDF lisible sur téléphone, sommaire cliquable</td><td>Inclus</td></tr>
+        <tr><td><b>La bibliothèque des 30 prompts métier</b><br>Fiscalité, paie, CNSS, SYSCOHADA, ONG, cabinet</td><td>Inclus</td></tr>
+        <tr><td><b>La charte d'usage de l'IA</b><br>Modèle Word à adapter à votre organisation</td><td>Inclus</td></tr>
+        <tr><td><b>La grille de classification des données</b><br>Feux tricolores et méthode d'anonymisation</td><td>Inclus</td></tr>
+        <tr><td><b>Le groupe WhatsApp privé</b><br>Mises à jour des prompts après chaque loi de finances</td><td>Inclus</td></tr>
+      </table>
+      <div class="sans" style="color:#c8d3e6">Prix de lancement</div>
+      <div class="price">5 000 F CFA</div>
+      <p class="sans" style="color:#c8d3e6;font-size:.92rem">Paiement unique, sans abonnement. Prix public ensuite : 7 500 F CFA.</p>
+      <a class="btn" href="https://wa.me/[NUMERO]?text=Bonjour%2C%20je%20souhaite%20commander%20le%20guide%20L%27IA%20au%20cabinet">Je commande le guide · 5 000 F CFA</a>
+      <div class="reassure">Airtel Money · Moov Money · Zamani Cash · Virement · Réception du PDF par WhatsApp ou e-mail</div>
+      <div class="pro"><b>Cabinets et entreprises :</b> licence pour 10 utilisateurs à 50 000 F CFA, et formation intra « IA et confidentialité des données » sur demande.</div>
+    </div>
+  </div>
+</section>
+
+<!-- PAS POUR VOUS -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Soyons clairs</div>
+    <h2>Ce guide n'est pas pour vous si…</h2>
+    <ul class="notfor">
+      <li><b>Vous voulez que l'IA signe à votre place.</b> Elle prépare, vous vérifiez. La responsabilité reste la vôtre.</li>
+      <li><b>Vous cherchez un cours de programmation.</b> Aucun code ici, seulement des usages concrets.</li>
+      <li><b>Vous cherchez un recueil de taux et de barèmes.</b> Le guide vous apprend à utiliser vos sources, pas à les remplacer.</li>
+    </ul>
+    <p><b>Il est pour vous si</b> vous voulez produire plus vite des documents de qualité, tout en protégeant vos clients et votre réputation.</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Questions fréquentes</div>
+    <h2>Vos questions.</h2>
+    <details><summary>Je débute complètement avec l'IA. Est-ce adapté ?</summary><p>Oui. Les chapitres 1 à 3 partent de zéro : installation, premiers essais, méthode. Les chapitres métier viennent ensuite.</p></details>
+    <details><summary>Faut-il un abonnement payant à ChatGPT ou Claude ?</summary><p>Non. Tous les exercices fonctionnent avec les versions gratuites. Le guide explique quand une offre payante ou entreprise devient pertinente, notamment pour la confidentialité.</p></details>
+    <details><summary>Les taux et articles de loi sont-ils dans le guide ?</summary><p>Le guide cite les principaux textes de référence, mais sa méthode repose sur un principe : vous fournissez à l'IA le texte en vigueur. Les taux changent chaque année avec la loi de finances ; le groupe WhatsApp vous signale les mises à jour.</p></details>
+    <details><summary>Comment je reçois le guide ?</summary><p>Après paiement par Mobile Money, le PDF et les bonus vous sont envoyés par WhatsApp ou par e-mail.</p></details>
+    <details><summary>Proposez-vous une formation en présentiel ?</summary><p>Oui : « Utiliser l'IA au cabinet sans compromettre la confidentialité des données », une journée, en inter ou en intra-entreprise.</p></details>
+  </div>
+</section>
+
+<!-- CLOSE -->
+<section style="border-bottom:0">
+  <div class="wrap" style="text-align:center">
+    <h2>Une tâche de 30 minutes, deux fois par semaine.</h2>
+    <p class="lead" style="margin:0 auto 1.4em">Si l'IA vous fait gagner ce temps sur une seule note ou un seul contrôle, cela fait <b>4 heures par mois</b>. Le guide est amorti dès la première semaine.</p>
+    <a class="btn" href="#offre">Oui, je commence aujourd'hui <small>· 5 000 F CFA</small></a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    Smart Expertise · Contact : [téléphone WhatsApp] · [e-mail] · Niamey, Niger<br>
+    Les exemples du guide utilisent des données fictives. Les références légales doivent être vérifiées dans les textes en vigueur.
+  </div>
+</footer>
+
+<div class="sticky"><span><b>5 000 F CFA</b> · accès immédiat</span><a class="btn" href="#offre">Je commande</a></div>
+
+<script>
+  document.querySelectorAll('.tabs button').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('.tabs button').forEach(function(x){x.setAttribute('aria-selected','false')});
+      document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('on')});
+      b.setAttribute('aria-selected','true');
+      document.getElementById(b.dataset.t).classList.add('on');
+    });
+  });
+</script>
+</body>
+</html>
