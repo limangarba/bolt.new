@@ -70,6 +70,31 @@ VITE_LOG_LEVEL=debug
 
 **Important**: Never commit your `.env.local` file to version control. It's already included in .gitignore.
 
+### Using a local model (Ollama / OpenJarvis)
+
+Instead of Claude, Bolt can talk to any OpenAI-compatible local server. Set `LLM_PROVIDER` in `.env.local`:
+
+| Variable             | Values / default                                                                  |
+| -------------------- | --------------------------------------------------------------------------------- |
+| `LLM_PROVIDER`       | `anthropic` (default), `ollama`, `openjarvis`, `openai-compatible`                |
+| `LOCAL_LLM_BASE_URL` | Ollama: `http://localhost:11434/v1` · OpenJarvis: `http://localhost:8000/v1`      |
+| `LOCAL_LLM_MODEL`    | `qwen3:8b` by default (any model listed by `ollama list` / `GET /v1/models`)      |
+| `LOCAL_LLM_API_KEY`  | Optional. Only needed when OpenJarvis runs with `OPENJARVIS_API_KEY`              |
+| `ANTHROPIC_MODEL`    | Optional override of the Claude model when `LLM_PROVIDER=anthropic`               |
+
+Example with OpenJarvis (`jarvis serve --port 8000`):
+
+```
+LLM_PROVIDER=openjarvis
+LOCAL_LLM_MODEL=qwen3:8b
+```
+
+Notes:
+
+- Bolt's system prompt is long: give the local model a context of at least 16k tokens (for Ollama, start it with `OLLAMA_CONTEXT_LENGTH=16384`), otherwise the prompt is silently truncated and the answers degrade.
+- Small local models follow Bolt's artifact format less reliably than Claude. Prefer 14B+ models for code generation.
+- `localhost` is only reachable when Bolt runs on your machine (`pnpm run dev`). A Cloudflare deployment cannot reach a model on your PC.
+
 ## Available Scripts
 
 - `pnpm run dev`: Starts the development server.
