@@ -1,0 +1,54 @@
+# =====================================================================
+# OpenJarvis : configuration « Recherche juridique et fiscale Niger »
+# Smart Consulting / Smart Expertise
+#
+# Basée sur le preset officiel configs/openjarvis/examples/deep-research.toml
+#
+# Installation :
+#   1. Sauvegarder l'ancienne configuration :
+#        Copy-Item $env:USERPROFILE\.openjarvis\config.toml $env:USERPROFILE\.openjarvis\config.toml.bak
+#   2. Copier ce fichier vers :  C:\Users\<vous>\.openjarvis\config.toml
+#   3. Indexer les textes :      .\Indexer-TextesNiger.ps1
+#   4. Interroger :              .\Interroger-Jarvis.ps1 "Votre question"
+# =====================================================================
+
+[engine]
+default = "ollama"
+
+[engine.ollama]
+host = "http://localhost:11434"
+
+[intelligence]
+# PC 8 Go de RAM sans GPU : remplacer par "qwen3.5:4b"
+default_model = "qwen3.5:9b"
+# Température basse : réponses factuelles, moins d'invention
+temperature = 0.2
+max_tokens = 2048
+
+[agent]
+# Agent de recherche multi-étapes avec citations des sources
+default_agent = "deep_research"
+# Nombre d'étapes de raisonnement (recherche, lecture, recoupement)
+max_turns = 8
+# Injecte automatiquement les extraits pertinents des textes indexés
+context_from_memory = true
+
+[tools]
+# web_search volontairement retiré : les réponses ne s'appuient que sur
+# vos textes de référence, et aucune question client ne part sur Internet.
+# Pour l'autoriser, ajouter "web_search" à la liste.
+enabled = ["knowledge_search", "knowledge_sql", "scan_chunks", "think"]
+
+[tools.storage]
+# SQLite/FTS5 : aucune dépendance, recherche plein texte (BM25), stockage sur disque
+default_backend = "sqlite"
+db_path = "~/.openjarvis/memory.db"
+# Nombre d'extraits injectés dans chaque question
+context_top_k = 8
+
+[server]
+# Accessible uniquement depuis ce PC (recommandé pour des données clients)
+host = "127.0.0.1"
+port = 8000
+agent = "deep_research"
+model = ""
