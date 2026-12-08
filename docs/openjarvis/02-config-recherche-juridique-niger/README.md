@@ -4,12 +4,12 @@ Cette configuration transforme OpenJarvis en **assistant de recherche documentai
 
 ## Contenu du dossier
 
-| Fichier | Rôle |
-|---|---|
-| `config.toml` | Configuration OpenJarvis : agent `deep_research`, modèle local, recherche web désactivée |
-| `consignes-niger.md` | Consignes données au modèle : citer les sources, ne rien inventer, signaler les points à vérifier |
-| `Indexer-TextesNiger.ps1` | Crée la bibliothèque, convertit les fichiers Word en PDF, indexe les textes |
-| `Interroger-Jarvis.ps1` | Pose une question avec les consignes et enregistre la réponse si besoin |
+| Fichier                   | Rôle                                                                                              |
+| ------------------------- | ------------------------------------------------------------------------------------------------- |
+| `config.toml`             | Configuration OpenJarvis : agent `deep_research`, modèle local, recherche web désactivée          |
+| `consignes-niger.md`      | Consignes données au modèle : citer les sources, ne rien inventer, signaler les points à vérifier |
+| `Indexer-TextesNiger.ps1` | Crée la bibliothèque, convertit les fichiers Word en PDF, indexe les textes                       |
+| `Interroger-Jarvis.ps1`   | Pose une question avec les consignes et enregistre la réponse si besoin                           |
 
 ## Mise en place (20 minutes)
 
@@ -47,15 +47,15 @@ Lancez une première fois le script : il crée l'arborescence `C:\TextesNiger`.
 
 Déposez ensuite vos textes dans les dossiers :
 
-| Dossier | Textes à y placer |
-|---|---|
-| `01-Fiscalite` | Code général des impôts, lois de finances (une par année), circulaires et notes de la DGI |
+| Dossier               | Textes à y placer                                                                         |
+| --------------------- | ----------------------------------------------------------------------------------------- |
+| `01-Fiscalite`        | Code général des impôts, lois de finances (une par année), circulaires et notes de la DGI |
 | `02-Droit-du-travail` | Code du travail, Convention collective interprofessionnelle (2022), décrets d'application |
-| `03-CNSS` | Textes CNSS, taux et plafonds de cotisation, formulaires |
-| `04-OHADA-SYSCOHADA` | Actes uniformes OHADA, SYSCOHADA révisé (plan de comptes, états financiers) |
-| `05-BCEAO` | Instructions et règlements BCEAO |
-| `06-ONG-Associations` | Ordonnances et décrets relatifs aux ONG et associations, conventions types |
-| `07-Notes-internes` | Notes, procédures et modèles du cabinet |
+| `03-CNSS`             | Textes CNSS, taux et plafonds de cotisation, formulaires                                  |
+| `04-OHADA-SYSCOHADA`  | Actes uniformes OHADA, SYSCOHADA révisé (plan de comptes, états financiers)               |
+| `05-BCEAO`            | Instructions et règlements BCEAO                                                          |
+| `06-ONG-Associations` | Ordonnances et décrets relatifs aux ONG et associations, conventions types                |
+| `07-Notes-internes`   | Notes, procédures et modèles du cabinet                                                   |
 
 **Bonnes pratiques de nommage :** indiquez le texte et l'année dans le nom du fichier, par exemple `LF-2026-Niger.pdf` ou `CCI-2022.pdf`. Le modèle cite le nom du fichier : un nom clair rend les citations directement exploitables.
 

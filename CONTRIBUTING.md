@@ -74,13 +74,13 @@ VITE_LOG_LEVEL=debug
 
 Instead of Claude, Bolt can talk to any OpenAI-compatible local server. Set `LLM_PROVIDER` in `.env.local`:
 
-| Variable             | Values / default                                                                  |
-| -------------------- | --------------------------------------------------------------------------------- |
-| `LLM_PROVIDER`       | `anthropic` (default), `ollama`, `openjarvis`, `openai-compatible`                |
-| `LOCAL_LLM_BASE_URL` | Ollama: `http://localhost:11434/v1` · OpenJarvis: `http://localhost:8000/v1`      |
-| `LOCAL_LLM_MODEL`    | `qwen3:8b` by default (any model listed by `ollama list` / `GET /v1/models`)      |
-| `LOCAL_LLM_API_KEY`  | Optional. Only needed when OpenJarvis runs with `OPENJARVIS_API_KEY`              |
-| `ANTHROPIC_MODEL`    | Optional override of the Claude model when `LLM_PROVIDER=anthropic`               |
+| Variable             | Values / default                                                             |
+| -------------------- | ---------------------------------------------------------------------------- |
+| `LLM_PROVIDER`       | `anthropic` (default), `ollama`, `openjarvis`, `openai-compatible`           |
+| `LOCAL_LLM_BASE_URL` | Ollama: `http://localhost:11434/v1` · OpenJarvis: `http://localhost:8000/v1` |
+| `LOCAL_LLM_MODEL`    | `qwen3:8b` by default (any model listed by `ollama list` / `GET /v1/models`) |
+| `LOCAL_LLM_API_KEY`  | Optional. Only needed when OpenJarvis runs with `OPENJARVIS_API_KEY`         |
+| `ANTHROPIC_MODEL`    | Optional override of the Claude model when `LLM_PROVIDER=anthropic`          |
 
 Example with OpenJarvis (`jarvis serve --port 8000`):
 
