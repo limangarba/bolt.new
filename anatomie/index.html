@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Corpus · atlas d'anatomie</title>
-<meta name="claude:search" content="Application d'apprentissage de l'anatomie humaine en français avec noms latins. On y parcourt un atlas par systèmes (os, muscles, cœur, vaisseaux, nerfs, respiratoire, digestif, urinaire, endocrine…), on explore un modèle du corps à calques cliquables, on regarde des mouvements articulaires animés, on se teste par quiz, y compris en localisant les organes, et on imprime des fiches de révision. Interface sombre ou claire façon planche anatomique, rouge artériel et bleu veineux.">
+<meta name="claude:search" content="Application d'apprentissage de l'anatomie humaine en français avec noms latins. On y parcourt un atlas par systèmes (os, muscles, cœur, vaisseaux, nerfs, respiratoire, digestif, urinaire, reproducteur, peau, sens…), on explore un modèle du corps à calques cliquables de face et de dos, on regarde des mouvements articulaires animés, on se teste par quiz ou en mode examen chronométré noté sur 20, et on imprime des fiches de révision. Interface sombre ou claire façon planche anatomique, rouge artériel et bleu veineux.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -94,7 +94,7 @@ input[type=range]{width:100%;accent-color:var(--acc);height:44px}
 .opts{display:grid;gap:10px;margin-top:16px}
 .q .card svg{width:100%;height:100%}
 .fiche{break-after:page;margin-bottom:34px}.fiche .fhead{display:grid;grid-template-columns:200px minmax(0,1fr);gap:18px;align-items:start}.fiche .ff{height:400px;background:var(--panel);border:1px solid var(--line);border-radius:14px}.fiche .ff svg{width:100%;height:100%}
-table{border-collapse:collapse;width:100%;background:var(--panel)}th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top;font-size:.92rem}th{font-size:.8rem;color:var(--mute)}td.nb{width:2.2em;font-weight:800}
+table{border-collapse:collapse;width:100%;background:var(--panel)}th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top;font-size:.92rem}th{font-size:.8rem;color:var(--mute)}td.nb{width:3.2em;font-weight:800;white-space:nowrap}
 @media(max-width:700px){.fiche .fhead{grid-template-columns:minmax(0,1fr)}.fiche .ff{height:300px}}
 @media print{nav.rail,header.top,.noprint,.note{display:none!important}.app{display:block}main{padding:0;max-width:none}body{background:#fff;color:#000}.fiche{margin:0}.fiche h2{margin-top:0}}
 .opts button{text-align:left;border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:14px 16px;min-height:52px;font-size:1.02rem}
@@ -150,7 +150,9 @@ const SYS=[
 ['Patella','Patella',"Os sésamoïde du tendon du quadriceps, en avant du genou.",98,394],
 ['Tibia','Tibia',"Os médial et porteur de la jambe.",95,442],
 ['Fibula','Fibula',"Os latéral grêle de la jambe ; il forme la malléole latérale.",150,442],
-['Os du tarse','Ossa tarsi',"Sept os du pied postérieur, dont le talus et le calcanéus.",92,494]]},
+['Os du tarse','Ossa tarsi',"Sept os du pied postérieur, dont le talus et le calcanéus.",92,494],
+['Os occipital','Os occipitale',"Os postérieur et inférieur du crâne ; percé du foramen magnum où passe la moelle."],
+['Sacrum','Os sacrum',"Cinq vertèbres soudées entre les deux os coxaux ; ferme le bassin en arrière."]]},
 {id:'art',n:'Articulations',full:'Articulations · système articulaire',la:'Juncturae',c:'#3f8f8a',items:[
 ['Articulation temporo-mandibulaire','Articulatio temporomandibularis',"Articulation synoviale entre mandibule et temporal ; permet ouverture, propulsion et diduction.",98,70],
 ['Articulation de l\'épaule','Articulatio humeri',"Articulation sphéroïde gléno-humérale, la plus mobile du corps.",74,122],
@@ -175,7 +177,12 @@ const SYS=[
 ['Grand fessier','Musculus gluteus maximus',"Muscle le plus volumineux du corps ; extenseur de la hanche.",112,288],
 ['Sartorius','Musculus sartorius',"Muscle le plus long du corps ; croise la cuisse en diagonale.",130,330],
 ['Quadriceps fémoral','Musculus quadriceps femoris',"Quatre chefs antérieurs de la cuisse ; extenseur du genou.",142,346],
-['Gastrocnémien','Musculus gastrocnemius',"Muscle du mollet ; fléchisseur plantaire du pied via le tendon calcanéen.",98,438]]},
+['Gastrocnémien','Musculus gastrocnemius',"Muscle du mollet ; fléchisseur plantaire du pied via le tendon calcanéen.",98,438],
+['Infra-épineux','Musculus infraspinatus',"Muscle de la coiffe des rotateurs, sous l'épine de la scapula ; rotateur latéral du bras."],
+['Érecteurs du rachis','Musculus erector spinae',"Colonnes musculaires le long de la colonne vertébrale ; redressent et maintiennent le dos."],
+['Moyen fessier','Musculus gluteus medius',"Abducteur de la hanche ; stabilise le bassin à la marche."],
+['Ischio-jambiers','Musculi ischiocrurales',"Biceps fémoral, semi-tendineux et semi-membraneux ; fléchissent le genou, étendent la hanche."],
+['Soléaire','Musculus soleus',"Muscle profond du mollet, sous le gastrocnémien ; fléchisseur plantaire."]]},
 {id:'coe',n:'Cœur',full:'Cœur',la:'Cor',c:'#a3243c',items:[
 ['Oreillette droite','Atrium dextrum',"Reçoit le sang pauvre en oxygène des veines caves.",114,158],
 ['Oreillette gauche','Atrium sinistrum',"Reçoit le sang oxygéné des quatre veines pulmonaires.",138,154],
@@ -276,6 +283,36 @@ const SYS=[
 ['Uretère','Ureter',"Conduit de 25 à 30 cm qui mène l'urine du rein à la vessie.",108,272],
 ['Vessie','Vesica urinaria',"Réservoir musculaire de l'urine, derrière la symphyse pubienne.",120,296],
 ['Urètre','Urethra',"Canal d'évacuation de l'urine ; beaucoup plus long chez l'homme.",120,312]]},
+{id:'rep',n:'Système reproducteur',full:'Système reproducteur',la:'Systema genitale',c:'#d9667f',items:[
+['Glande mammaire','Glandula mammaria',"Glande exocrine du sein qui produit le lait ; développée chez la femme.",100,150],
+['Utérus','Uterus',"Organe musculaire creux du bassin où se développe l'embryon.",120,284],
+['Trompe utérine','Tuba uterina',"Conduit reliant l'ovaire à l'utérus ; lieu habituel de la fécondation.",106,278],
+['Col de l\'utérus','Cervix uteri',"Partie inférieure et étroite de l'utérus, qui s'ouvre dans le vagin."],
+['Vagin','Vagina',"Conduit musculo-membraneux de l'utérus à la vulve.",120,300],
+['Prostate','Prostata',"Glande sous la vessie, autour de l'urètre ; produit une partie du liquide séminal.",128,306],
+['Vésicules séminales','Glandulae vesiculosae',"Glandes derrière la vessie ; sécrètent la majeure partie du liquide séminal."],
+['Conduit déférent','Ductus deferens',"Transporte les spermatozoïdes de l'épididyme vers l'urètre.",108,306],
+['Épididyme','Epididymis',"Conduit pelotonné sur le testicule où mûrissent les spermatozoïdes.",112,322],
+['Pénis','Penis',"Organe copulateur et urinaire masculin, formé de corps érectiles.",120,330]]},
+{id:'teg',n:'Système tégumentaire',full:'Système tégumentaire · peau',la:'Integumentum commune',c:'#9a6b4b',items:[
+['Épiderme','Epidermis',"Couche superficielle de la peau, épithélium kératinisé sans vaisseaux."],
+['Derme','Dermis',"Tissu conjonctif sous l'épiderme : vaisseaux, nerfs, glandes et racines des poils."],
+['Hypoderme','Tela subcutanea',"Couche profonde graisseuse ; isole et amortit."],
+['Mélanocytes','Melanocyti',"Cellules de l'épiderme qui fabriquent la mélanine, pigment protecteur des UV."],
+['Glandes sudoripares','Glandulae sudoriferae',"Sécrètent la sueur ; rôle majeur dans la régulation de la température."],
+['Glandes sébacées','Glandulae sebaceae',"Annexées aux poils ; sécrètent le sébum qui lubrifie la peau."],
+['Poils et cheveux','Pili',"Tiges de kératine nées d'un follicule pileux dans le derme.",120,14],
+['Ongles','Ungues',"Lames de kératine dure qui protègent l'extrémité des doigts et des orteils.",40,330]]},
+{id:'sen',n:'Organes des sens',full:'Organes des sens',la:'Organa sensuum',c:'#2a8c74',items:[
+['Bulbe de l\'œil','Bulbus oculi',"Globe oculaire logé dans l'orbite ; trois tuniques : fibreuse, vasculaire, nerveuse.",108,48],
+['Cornée','Cornea',"Partie antérieure transparente de la tunique fibreuse de l'œil."],
+['Cristallin','Lens',"Lentille biconvexe qui permet l'accommodation."],
+['Rétine','Retina',"Tunique nerveuse de l'œil : cônes (couleurs) et bâtonnets (vision nocturne)."],
+['Oreille externe','Auris externa',"Auricule (pavillon) et conduit auditif externe jusqu'au tympan.",90,54],
+['Oreille moyenne','Auris media',"Caisse du tympan et ses trois osselets : marteau, enclume, étrier."],
+['Cochlée','Cochlea',"Organe de l'audition en forme de limaçon, dans l'oreille interne."],
+['Langue','Lingua',"Organe musculaire du goût, de la mastication et de la parole.",120,78],
+['Région olfactive','Regio olfactoria',"Muqueuse du toit des fosses nasales qui porte les récepteurs de l'odorat.",126,58]]},
 {id:'gen',n:'Généralités',full:'Généralités · repères',la:'Termini generales',c:'#5b6b7a',items:[
 ['Position anatomique','Positio anatomica',"Debout, face en avant, membres supérieurs le long du corps, paumes vers l'avant. Toutes les descriptions s'y réfèrent."],
 ['Plan sagittal médian','Planum medianum',"Plan vertical qui divise le corps en moitiés droite et gauche."],
@@ -287,12 +324,16 @@ const SYS=[
 ['Proximal / distal','Proximalis / distalis',"Sur un membre : plus près / plus loin de sa racine."],
 ['Superficiel / profond','Superficialis / profundus',"Plus près / plus loin de la surface du corps."]]}
 ];
-const ALL=[];SYS.forEach(s=>s.items.forEach((it,i)=>ALL.push({s,i,k:s.id+':'+i,fr:it[0],la:it[1],d:it[2],x:it[3],y:it[4]})));
+const BACK={'Os occipital':[120,66],'Os temporal':[94,52],'Scapula':[150,148],'Côtes':[90,184],'Vertèbres':[120,222],'Sacrum':[120,282],'Os coxal':[100,268],'Humérus':[64,168],'Ulna':[52,258],'Fémur':[100,340],'Fibula':[150,442],
+'Articulation de l\'épaule':[74,122],'Articulation du coude':[54,214],'Articulation de la hanche':[106,296],'Articulation du genou':[98,394],'Disques intervertébraux':[120,240],
+'Trapèze':[120,128],'Deltoïde':[168,126],'Infra-épineux':[90,152],'Triceps brachial':[180,176],'Grand dorsal':[146,208],'Érecteurs du rachis':[112,244],'Moyen fessier':[136,272],'Grand fessier':[104,294],'Ischio-jambiers':[138,350],'Gastrocnémien':[98,436],'Soléaire':[146,462],
+'Cervelet':[128,66],'Moelle spinale':[120,196],'Nerf ischiatique':[100,344],'Nerf ulnaire':[56,236],'Artère poplitée':[144,402],'Rein droit':[138,242],'Rein gauche':[102,240],'Poils et cheveux':[120,20]};
+const ALL=[];SYS.forEach(s=>s.items.forEach((it,i)=>{const b=BACK[it[0]]||[];ALL.push({s,i,k:s.id+':'+i,fr:it[0],la:it[1],d:it[2],x:it[3],y:it[4],bx:b[0],by:b[1]})}));
 const BY=Object.fromEntries(ALL.map(a=>[a.k,a]));
 
 /* ---------- ÉTAT ---------- */
 const store={get(k,d){try{const v=localStorage.getItem('corpus-'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('corpus-'+k,JSON.stringify(v))}catch(e){}}};
-const S={favs:new Set(store.get('favs',[])),prefLat:store.get('prefLat',false),showLat:store.get('showLat',true),scale:store.get('scale',100),speed:store.get('speed',100),best:store.get('best',{}),layers:new Set(store.get('layers',['os'])),zoom:1};
+const S={favs:new Set(store.get('favs',[])),prefLat:store.get('prefLat',false),showLat:store.get('showLat',true),scale:store.get('scale',100),speed:store.get('speed',100),best:store.get('best',{}),layers:new Set(store.get('layers',['os'])),back:store.get('back',false),zoom:1};
 const saveFavs=()=>store.set('favs',[...S.favs]);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
@@ -325,15 +366,17 @@ function bindSearch(){const q=document.getElementById('q'),r=document.getElement
  document.addEventListener('click',e=>{if(!e.target.closest('.search'))r.hidden=true});}
 
 /* ---------- MODÈLE DU CORPS (SVG schématique, vue antérieure) ---------- */
-function bodySVG(layers,interactive,sel,extra){
+function bodySVG(layers,interactive,sel,extra,back){
  const L=l=>layers.has(l);
  const half=(inner)=>`<g>${inner}</g><g transform="translate(240 0) scale(-1 1)">${inner}</g>`;
- let o=`<svg viewBox="0 0 240 520" role="img" aria-label="Modèle schématique du corps humain, vue antérieure"><g id="zg">`;
+ let o=`<svg viewBox="0 0 240 520" role="img" aria-label="Modèle schématique du corps humain, vue ${back?'postérieure':'antérieure'}"><g id="zg">`;
  // peau
  o+=`<g fill="var(--skin)" stroke="color-mix(in srgb,var(--ink) 22%,transparent)" stroke-width="1">`+
   `<ellipse cx="120" cy="50" rx="29" ry="37"/><rect x="107" y="80" width="26" height="34" rx="8"/>`+
   `<path d="M78 112Q120 102 162 112L170 130Q166 200 156 242Q162 272 152 304L88 304Q78 272 84 242Q74 200 70 130Z"/></g>`+
   half(`<path d="M74 122L54 214L42 296" stroke="var(--skin)" stroke-width="22" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="40" cy="316" r="11" fill="var(--skin)"/><path d="M104 296L98 394L94 486" stroke="var(--skin)" stroke-width="30" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="89" cy="500" rx="15" ry="8" fill="var(--skin)"/>`);
+ if(L('teg')) o+=`<g fill="none" stroke="#9a6b4b" stroke-width="2.4"><ellipse cx="120" cy="50" rx="29" ry="37"/><path d="M78 112Q120 102 162 112L170 130Q166 200 156 242Q162 272 152 304L88 304Q78 272 84 242Q74 200 70 130Z"/></g><path d="M92 28Q120 2 148 28" stroke="#5a3d28" stroke-width="6" fill="none" stroke-linecap="round"/>`;
+ if(back){o+=backLayers(L,half)}else{
  if(L('mus')) o+=`<g fill="var(--mus)" opacity=".62">`+half(`<ellipse cx="102" cy="142" rx="18" ry="12"/><ellipse cx="78" cy="130" rx="10" ry="14"/><ellipse cx="63" cy="172" rx="7" ry="22" transform="rotate(12 63 172)"/><ellipse cx="48" cy="255" rx="6" ry="26" transform="rotate(8 48 255)"/><ellipse cx="102" cy="344" rx="12" ry="40"/><ellipse cx="97" cy="440" rx="8" ry="27"/><path d="M107 90L117 114" stroke="var(--mus)" stroke-width="5"/><path d="M132 106Q150 108 160 116L150 120Z"/>`)+`<rect x="108" y="196" width="24" height="94" rx="9"/><path d="M84 196Q120 182 156 196" stroke="var(--mus)" stroke-width="4" fill="none"/></g>`;
  if(L('os')||L('art')) o+=`<g stroke="var(--bone)" fill="none" stroke-linecap="round">`+
   `<ellipse cx="120" cy="48" rx="23" ry="28" fill="var(--bone)" opacity=".9" stroke="none"/><path d="M102 64Q104 90 120 92Q136 90 138 64" stroke-width="5"/>`+
@@ -351,9 +394,13 @@ function bodySVG(layers,interactive,sel,extra){
  if(L('res')) o+=`<g fill="#7cc6d4" opacity=".75" stroke="#2f9bb0">`+half(`<path d="M116 140Q84 138 80 176Q78 210 92 214Q112 210 114 190Z"/>`)+`</g><path d="M120 96V136M120 136L106 150M120 136L134 150" stroke="#2f9bb0" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M114 62Q120 56 126 62L124 74Q120 70 116 74Z" fill="#7cc6d4"/>`;
  if(L('dig')) o+=`<g stroke="#a65d1c" stroke-width="1"><path d="M124 92V200" stroke="#c9782b" stroke-width="4" fill="none"/><path d="M84 196Q120 186 124 204Q112 226 86 220Z" fill="#a55234"/><path d="M128 200Q156 190 156 214Q150 232 128 226Z" fill="#e0a06a"/><path d="M122 226Q132 222 144 228" stroke="#d9b24a" stroke-width="5" fill="none"/><path d="M98 278V240Q98 236 120 238Q146 236 150 240V280L128 290" stroke="#c9782b" stroke-width="6" fill="none" stroke-linejoin="round"/><path d="M106 248q14 6 0 12q14 6 0 12q14 6 28 0q-14-6 0-12q-14-6 0-12" stroke="#e8b48a" stroke-width="3" fill="none"/><path d="M120 284V300" stroke="#a65d1c" stroke-width="4"/></g>`;
  if(L('uri')) o+=`<g fill="#b5527a" stroke="#7d3354">`+half(`<path d="M100 234q-8 10 0 20q8 2 8-10q0-12-8-10z"/>`)+`</g><g stroke="#b5527a" stroke-width="1.8" fill="none">`+half(`<path d="M108 248Q110 274 116 292"/>`)+`</g><ellipse cx="120" cy="298" rx="10" ry="7" fill="#d98aa8" stroke="#7d3354"/><path d="M120 305V318" stroke="#b5527a" stroke-width="2"/>`;
+ if(L('rep')) o+=`<g fill="#d9667f" opacity=".85">`+half(`<circle cx="100" cy="150" r="9" opacity=".5"/><path d="M114 280Q106 274 100 282" stroke="#d9667f" stroke-width="2" fill="none"/>`)+`<path d="M112 276Q120 270 128 276L124 292Q120 296 116 292Z"/><path d="M120 294V306" stroke="#d9667f" stroke-width="3"/></g>`;
+ if(L('sen')) o+=`<g fill="#2a8c74">`+half(`<circle cx="108" cy="48" r="4.5" fill="#fff" stroke="#2a8c74" stroke-width="1.5"/><circle cx="108" cy="48" r="2"/><path d="M91 44q-6 10 1 20" stroke="#2a8c74" stroke-width="3" fill="none"/>`)+`<ellipse cx="120" cy="80" rx="7" ry="3.5" fill="#e58f8f"/></g>`;
+ }
  if(L('gen')) o+=`<g stroke="var(--mute)" stroke-dasharray="4 4" fill="none"><path d="M120 4V516"/><path d="M8 210H232"/></g><g font-size="8" fill="var(--mute)"><text x="124" y="12">plan sagittal médian</text><text x="10" y="204">plan transversal</text><text x="8" y="514">D</text><text x="226" y="514">G</text></g>`;
- if(interactive){ALL.filter(a=>a.x!=null&&layers.has(a.s.id)).forEach(a=>{const on=a.k===sel;
-  o+=`<g class="pin${on?' sel':''}" data-k="${a.k}" tabindex="0" role="button" aria-label="${esc(a.fr)}"><circle cx="${a.x}" cy="${a.y}" r="${on?6:4.4}" fill="${a.s.c}"/>${on?`<text x="${a.x+(a.x>120?-8:8)}" y="${a.y+2.5}" text-anchor="${a.x>120?'end':'start'}">${esc(pri(a))}</text>`:''}</g>`})}
+ if(back) o+=`<g font-size="9" font-weight="700" fill="var(--mute)"><text x="8" y="514">G</text><text x="226" y="514">D</text></g>`;
+ if(interactive){ALL.filter(a=>(back?a.bx:a.x)!=null&&layers.has(a.s.id)).forEach(a=>{const on=a.k===sel,x=back?a.bx:a.x,y=back?a.by:a.y;
+  o+=`<g class="pin${on?' sel':''}" data-k="${a.k}" tabindex="0" role="button" aria-label="${esc(a.fr)}"><circle cx="${x}" cy="${y}" r="${on?6:4.4}" fill="${a.s.c}"/>${on?`<text x="${x+(x>120?-8:8)}" y="${y+2.5}" text-anchor="${x>120?'end':'start'}">${esc(pri(a))}</text>`:''}</g>`})}
  return o+(extra||'')+`</g></svg>`}
 
 /* ---------- VUES ---------- */
@@ -361,7 +408,7 @@ function vHome(){
  const n=ALL.length;
  view.innerHTML=`${header('Corpus, atlas d\'anatomie humaine')}
  <section class="home"><div><p class="lead">${n} structures en français et en latin, un modèle du corps à calques, des mouvements articulaires animés et des quiz. Tout est accessible, sans compte ni licence.</p>
- <div class="big"><a href="#atlas"><b>Atlas</b><span>${SYS.length} systèmes</span></a><a href="#fiches"><b>Fiches de révision</b><span>Tableaux et schémas numérotés</span></a><a href="#modele"><b>Modèle à calques</b><span>Repères cliquables</span></a><a href="#mouvements"><b>Mouvements</b><span>${MOV.length} animations</span></a><a href="#quiz"><b>Quiz</b><span>Nom latin, système, définition</span></a></div>
+ <div class="big"><a href="#atlas"><b>Atlas</b><span>${SYS.length} systèmes</span></a><a href="#fiches"><b>Fiches de révision</b><span>Tableaux et schémas numérotés</span></a><a href="#modele"><b>Modèle à calques</b><span>Face et dos, repères cliquables</span></a><a href="#mouvements"><b>Mouvements</b><span>${MOV.length} animations</span></a><a href="#quiz"><b>Quiz</b><span>Entraînement ou examen noté sur 20</span></a></div>
  <h3>Systèmes</h3><div class="chips">${SYS.map(s=>`<a class="chip" style="--sc:${s.c};text-decoration:none;color:inherit" href="#atlas-${s.id}"><i></i>${esc(sysName(s))}</a>`).join('')}</div></div>
  <a class="fig" href="#modele" aria-label="Ouvrir le modèle">${bodySVG(new Set(['os','art2','vei','ner']),false)}</a></section>
  <p class="note">Contenu pédagogique schématique : à compléter par un atlas de référence et l'enseignement de votre établissement.</p>`;bindSearch()}
@@ -382,19 +429,28 @@ function vSystem(id){const s=SYS.find(x=>x.id===id);if(!s)return vAtlas();
  view.querySelector('[data-quiz]').onclick=()=>{quizFilter=s.id;location.hash='quiz'}}
 
 let selPin=null;
+function backLayers(L,half){let o='';
+ if(L('mus')) o+=`<g fill="var(--mus)" opacity=".62"><path d="M120 92L150 118L120 176L90 118Z"/>`+half(`<ellipse cx="74" cy="128" rx="10" ry="14"/><ellipse cx="90" cy="152" rx="13" ry="10"/><ellipse cx="62" cy="174" rx="7" ry="22" transform="rotate(12 62 174)"/><path d="M84 176Q100 230 116 236L116 196Z"/><ellipse cx="104" cy="272" rx="13" ry="10"/><ellipse cx="106" cy="296" rx="15" ry="14"/><ellipse cx="102" cy="348" rx="11" ry="40"/><ellipse cx="97" cy="436" rx="9" ry="28"/><ellipse cx="96" cy="462" rx="6" ry="16" opacity=".7"/>`)+`<rect x="112" y="180" width="16" height="96" rx="7" opacity=".8"/></g>`;
+ if(L('os')||L('art')) o+=`<g stroke="var(--bone)" fill="none" stroke-linecap="round"><ellipse cx="120" cy="48" rx="23" ry="28" fill="var(--bone)" opacity=".9" stroke="none"/><path d="M120 76V286" stroke-width="6"/><path d="M110 270Q120 300 130 270" stroke-width="6"/>`+half(`<path d="M106 128L84 124L90 172Z" fill="var(--bone)" stroke-width="2"/><path d="M84 132L106 136" stroke-width="2.5"/>`+[0,1,2,3,4,5,6].map(i=>`<path d="M118 ${132+i*13}Q86 ${136+i*13} 90 ${152+i*14}" stroke-width="3"/>`).join('')+`<path d="M76 124L56 210" stroke-width="6"/><path d="M53 220L40 294M57 220L45 295" stroke-width="3.5"/><path d="M96 262Q98 292 112 300" stroke-width="7"/><path d="M106 304L99 388" stroke-width="7"/><path d="M97 402L94 482" stroke-width="6"/><path d="M104 404L101 482" stroke-width="3"/><path d="M92 490L88 504" stroke-width="5"/>`)+`</g>`;
+ if(L('art')) o+=`<g fill="#3f8f8a" opacity=".8">`+half(`<circle cx="74" cy="122" r="5"/><circle cx="54" cy="214" r="4.5"/><circle cx="106" cy="298" r="5"/><circle cx="98" cy="394" r="5"/>`)+`</g>`;
+ if(L('ner')) o+=`<ellipse cx="128" cy="66" rx="12" ry="7" fill="#d98c86"/><path d="M120 60V262" stroke="#c99312" stroke-width="3.2"/><g stroke="#d9a514" fill="none" stroke-width="2" stroke-linecap="round">`+half(`<path d="M120 262L104 300L100 392L98 486"/><path d="M120 128L84 124L56 236L46 300"/>`)+`</g>`;
+ if(L('art2')) o+=`<g stroke="#d23b30" fill="none" stroke-width="2.4">`+half(`<path d="M102 360L100 392L96 484"/>`)+`</g>`;
+ if(L('uri')) o+=`<g fill="#b5527a" stroke="#7d3354">`+half(`<path d="M100 232q-8 10 0 20q8 2 8-10q0-12-8-10z"/>`)+`</g>`;
+ return o}
 function vModel(){
  view.innerHTML=`${header('Modèle à calques')}
  <div class="chips" id="lay">${SYS.map(s=>`<button class="chip" style="--sc:${s.c}" data-l="${s.id}" aria-pressed="${S.layers.has(s.id)}"><i></i>${esc(sysName(s))}</button>`).join('')}</div>
+ <div class="chips" style="margin-top:8px"><button class="chip" style="--sc:var(--ink)" id="vf" aria-pressed="${!S.back}">Vue de face</button><button class="chip" style="--sc:var(--ink)" id="vb" aria-pressed="${!!S.back}">Vue de dos</button></div>
  <div class="model"><div class="stage" id="stg"><div id="svgw" style="height:100%"></div><div class="zoom"><button id="zi" aria-label="Zoom avant">+</button><button id="zo" aria-label="Zoom arrière">−</button><button id="zr" aria-label="Recentrer">⟲</button></div></div>
  <aside id="info"></aside></div>`;
  bindSearch();
  let pan={x:0,y:0};
  const w=document.getElementById('svgw');
  const tf=()=>{const g=w.querySelector('#zg');if(g)g.setAttribute('transform',`translate(${120+pan.x} ${260+pan.y}) scale(${S.zoom}) translate(-120 -260)`)};
- const draw=()=>{w.innerHTML=bodySVG(S.layers,true,selPin);tf();
+ const draw=()=>{w.innerHTML=bodySVG(S.layers,true,selPin,'',S.back);tf();
   w.querySelectorAll('.pin').forEach(p=>{p.onclick=e=>{e.stopPropagation();selPin=p.dataset.k;draw();info()};p.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();p.onclick(e)}}})};
  const info=()=>{const box=document.getElementById('info');const a=BY[selPin];
-  if(!a){const vis=ALL.filter(x=>x.x!=null&&S.layers.has(x.s.id)).length;box.innerHTML=`<div class="card"><h2>Touchez un repère</h2><p style="color:var(--mute)">${vis} repères visibles. Activez des calques au-dessus du modèle, zoomez avec + et −, faites glisser pour déplacer la vue.</p></div>`;return}
+  if(!a){const vis=ALL.filter(x=>(S.back?x.bx:x.x)!=null&&S.layers.has(x.s.id)).length;box.innerHTML=`<div class="card"><h2>Touchez un repère</h2><p style="color:var(--mute)">${vis} repères visibles. Activez des calques au-dessus du modèle, zoomez avec + et −, faites glisser pour déplacer la vue.</p></div>`;return}
   box.innerHTML=itemCard(a);bindCard(box,a,()=>{draw();info()})};
  document.getElementById('lay').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;const id=b.dataset.l;
   S.layers.has(id)?S.layers.delete(id):S.layers.add(id);b.setAttribute('aria-pressed',S.layers.has(id));store.set('layers',[...S.layers]);
@@ -402,6 +458,8 @@ function vModel(){
  document.getElementById('zi').onclick=()=>{S.zoom=Math.min(4,S.zoom*1.35);tf()};
  document.getElementById('zo').onclick=()=>{S.zoom=Math.max(1,S.zoom/1.35);if(S.zoom===1)pan={x:0,y:0};tf()};
  document.getElementById('zr').onclick=()=>{S.zoom=1;pan={x:0,y:0};tf()};
+ const sv=b=>{S.back=b;store.set('back',b);document.getElementById('vf').setAttribute('aria-pressed',!b);document.getElementById('vb').setAttribute('aria-pressed',b);if(selPin&&(b?BY[selPin].bx:BY[selPin].x)==null)selPin=null;draw();info()};
+ document.getElementById('vf').onclick=()=>sv(false);document.getElementById('vb').onclick=()=>sv(true);
  let drag=null;const st=document.getElementById('stg');
  st.addEventListener('pointerdown',e=>{if(e.target.closest('.pin,.zoom'))return;drag={x:e.clientX,y:e.clientY,px:pan.x,py:pan.y}});
  st.addEventListener('pointermove',e=>{if(!drag)return;const svg=w.querySelector('svg');const k=520/svg.clientHeight;pan.x=drag.px+(e.clientX-drag.x)*k;pan.y=drag.py+(e.clientY-drag.y)*k;tf()});
@@ -411,9 +469,9 @@ function vModel(){
 
 function itemCard(a){const f=S.favs.has(a.k);
  return `<div class="card" style="--sc:${a.s.c}"><h2 id="shT">${esc(pri(a))}</h2><div class="lat" style="font-size:1.05rem">${esc(sec(a))}</div><span class="sys">${esc(sysName(a.s))}</span><p style="margin:0">${esc(a.d)}</p>
- <div class="btns"><button class="btn${f?' pri':''}" data-act="fav">${f?'★ Dans les favoris':'☆ Ajouter aux favoris'}</button>${a.x!=null?'<button class="btn" data-act="map">Voir sur le modèle</button>':''}<a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="#atlas-${a.s.id}">${esc(sysName(a.s))}</a></div></div>`}
+ <div class="btns"><button class="btn${f?' pri':''}" data-act="fav">${f?'★ Dans les favoris':'☆ Ajouter aux favoris'}</button>${a.x!=null||a.bx!=null?'<button class="btn" data-act="map">Voir sur le modèle</button>':''}<a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="#atlas-${a.s.id}">${esc(sysName(a.s))}</a></div></div>`}
 function bindCard(box,a,after){box.querySelector('[data-act=fav]').onclick=()=>{toggleFav(a.k);after()};
- const m=box.querySelector('[data-act=map]');if(m)m.onclick=()=>{S.layers.add(a.s.id);store.set('layers',[...S.layers]);selPin=a.k;closeSheet();if(location.hash==='#modele')route();else location.hash='modele'};
+ const m=box.querySelector('[data-act=map]');if(m)m.onclick=()=>{S.layers.add(a.s.id);store.set('layers',[...S.layers]);selPin=a.k;S.back=a.x==null;store.set('back',S.back);closeSheet();if(location.hash==='#modele')route();else location.hash='modele'};
  box.querySelectorAll('a').forEach(l=>l.addEventListener('click',closeSheet))}
 const sheet=document.getElementById('sheet'),shC=document.getElementById('shC');
 function openItem(k){const a=BY[k];if(!a)return;const r=()=>{shC.innerHTML=itemCard(a)+'';bindCard(shC,a,()=>{r();if(/^#(atlas-|favoris)/.test(location.hash))route()});shC.querySelector('.btns').insertAdjacentHTML('beforeend','<button class="btn" data-act="close">Fermer</button>');shC.querySelector('[data-act=close]').onclick=closeSheet};
@@ -462,13 +520,16 @@ function vMov(){cancelAnimationFrame(mvRaf);
  inf();last=performance.now();frame(last)}
 
 /* ---------- QUIZ ---------- */
-let quizFilter='all',quizType='mix',Q=null;
+let quizFilter='all',quizType='mix',Q=null,examMode=false,examTimer=0;
+const EXAM_N=20,EXAM_MIN=12;
+const mention=n=>n>=16?'Très bien':n>=14?'Bien':n>=12?'Assez bien':n>=10?'Passable':'Insuffisant';
+const mmss=ms=>{const t=Math.max(0,Math.ceil(ms/1000));return `${t/60|0}:${String(t%60).padStart(2,'0')}`};
 const QT=[['mix','Mélangé'],['lat','Nom latin'],['def','Définition'],['sys','Système'],['loc','Localiser sur le corps']];
-const bestKey=()=>quizType==='mix'?quizFilter:quizFilter+'-'+quizType;
+const bestKey=()=>(examMode?'exam:':'')+(quizType==='mix'?quizFilter:quizFilter+'-'+quizType);
 const mark=(x,y,n,c)=>`<g><circle cx="${x}" cy="${y}" r="8.5" fill="${c||'#1b2026'}" stroke="#fff" stroke-width="1.5"/><text x="${x}" y="${y+3.5}" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">${n}</text></g>`;
 function pool(){if(quizFilter==='fav')return ALL.filter(a=>S.favs.has(a.k));return quizFilter==='all'?ALL:ALL.filter(a=>a.s.id===quizFilter)}
 function makeQuiz(){const P0=pool().filter(a=>quizType!=='loc'||a.x!=null);if(P0.length<4)return null;
- const qs=shuffle([...P0]).slice(0,10).map(a=>{const type=quizType!=='mix'?quizType:(a.x!=null&&Math.random()<.3?'loc':['lat','def','sys'][Math.random()*3|0]);
+ const qs=shuffle([...P0]).slice(0,examMode?EXAM_N:10).map(a=>{const type=quizType!=='mix'?quizType:(a.x!=null&&Math.random()<.3?'loc':['lat','def','sys'][Math.random()*3|0]);
   const others=shuffle(ALL.filter(b=>b!==a&&(type==='sys'?b.s!==a.s:true)));
   if(type==='loc'){const pk=[a];for(const b of shuffle(ALL.filter(b=>b!==a&&b.x!=null)).sort((u,v)=>(v.s===a.s)-(u.s===a.s))){if(pk.length===4)break;if(pk.every(c=>Math.hypot(c.x-b.x,c.y-b.y)>14))pk.push(b)}
    const sh=shuffle(pk);return{a,type,prompt:`Où se trouve : ${a.fr} ?`,pts:sh,opts:sh.map((b,i)=>({t:'Repère '+(i+1),ok:b===a}))}}
@@ -476,24 +537,42 @@ function makeQuiz(){const P0=pool().filter(a=>quizType!=='loc'||a.x!=null);if(P0
   const same=shuffle(others.filter(b=>b.s===a.s)),rest=others.filter(b=>b.s!==a.s),pick=[...same,...rest].slice(0,3);
   if(type==='lat')return{a,type,prompt:`Nom latin de : ${a.fr}`,opts:shuffle([a,...pick]).map(b=>({t:b.la,ok:b===a}))};
   return{a,type,prompt:a.d,opts:shuffle([a,...pick]).map(b=>({t:b.fr,ok:b===a}))}});
- return{qs,i:0,score:0,miss:[],done:false}}
+ return{qs,i:0,score:0,miss:[],done:false,exam:examMode,ans:[],deadline:examMode?Date.now()+EXAM_MIN*60000:0}}
+function finishExam(){Q.qs.forEach((q,i)=>{if(Q.ans[i]==null){Q.ans[i]=-1;Q.miss.push(q.a)}});Q.done=true;clearInterval(examTimer)}
 function vQuiz(){
  const fl=[['all','Tout l\'atlas'],...SYS.map(s=>[s.id,s.n]),['fav','Mes favoris']];
- if(!Q){view.innerHTML=`${header('Quiz')}<div class="q"><p class="lead" style="color:var(--mute)">Dix questions tirées au hasard. Choisissez un thème et un type de questions.</p>
+ if(!Q){view.innerHTML=`${header('Quiz')}<div class="q"><p class="lead" style="color:var(--mute)">Dix questions tirées au hasard, avec la correction après chaque réponse. Choisissez un thème et un type de questions.</p>
   <label for="qsel"><b>Thème</b></label><select id="qsel" style="display:block;width:100%;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--panel);padding:0 12px;margin:6px 0 14px;font-size:16px">${fl.map(([v,l])=>`<option value="${v}" ${v===quizFilter?'selected':''}>${esc(l)}</option>`).join('')}</select>
-  <label for="qtyp"><b>Type de questions</b></label><select id="qtyp" style="display:block;width:100%;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--panel);padding:0 12px;margin:6px 0 14px;font-size:16px">${QT.map(([v,l])=>`<option value="${v}" ${v===quizType?'selected':''}>${esc(l)}</option>`).join('')}</select><p id="qbest" style="color:var(--mute);margin:0 0 14px"></p>
+  <label for="qtyp"><b>Type de questions</b></label><select id="qtyp" style="display:block;width:100%;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--panel);padding:0 12px;margin:6px 0 14px;font-size:16px">${QT.map(([v,l])=>`<option value="${v}" ${v===quizType?'selected':''}>${esc(l)}</option>`).join('')}</select><label class="row" style="margin-bottom:14px;cursor:pointer"><input type="checkbox" id="qex" ${examMode?'checked':''} style="width:22px;height:22px;accent-color:var(--acc)"><span class="t"><b>Mode examen</b><br><span style="color:var(--mute);font-size:.9rem">${EXAM_N} questions, ${EXAM_MIN} minutes, correction seulement à la fin, note sur 20.</span></span></label><p id="qbest" style="color:var(--mute);margin:0 0 14px"></p>
   <button class="btn pri" id="go">Commencer</button><p id="qmsg" style="color:var(--red)"></p></div>`;bindSearch();
-  const sb=()=>{const b=S.best[bestKey()];document.getElementById('qbest').textContent=b!=null?`Meilleur score : ${b} / 10`:'Pas encore joué.'};sb();
+  const sb=()=>{const b=S.best[bestKey()];document.getElementById('qbest').textContent=b!=null?`Meilleur score : ${b} / ${examMode?EXAM_N:10}`:'Pas encore joué.'};sb();
+  document.getElementById('qex').onchange=e=>{examMode=e.target.checked;sb()};
   document.getElementById('qsel').onchange=e=>{quizFilter=e.target.value;sb()};document.getElementById('qtyp').onchange=e=>{quizType=e.target.value;sb()};
   document.getElementById('go').onclick=()=>{Q=makeQuiz();if(!Q){document.getElementById('qmsg').textContent='Il faut au moins 4 structures dans ce thème pour ce type de questions.';return}vQuiz()};return}
+ if(Q.exam&&!Q.done&&Date.now()>=Q.deadline)finishExam();
+ if(Q.done&&Q.exam){clearInterval(examTimer);const tot=Q.qs.length,key=bestKey(),note=Math.round(Q.score/tot*20*2)/2;if(!Q.saved){Q.saved=1;if(S.best[key]==null||Q.score>S.best[key]){S.best[key]=Q.score;store.set('best',S.best)}}
+  const th=fl.find(f=>f[0]===quizFilter)[1],used=Math.min(EXAM_MIN*60000,(Q.end||Date.now())-(Q.deadline-EXAM_MIN*60000));
+  const lines=Q.qs.map((q,i)=>{const a=Q.ans[i],ok=a>=0&&q.opts[a].ok;return{q,ok,given:a>=0?q.opts[a].t:'Sans réponse',good:q.opts.find(o=>o.ok).t}});
+  const txt=`Corpus · examen d'anatomie\nThème : ${th}\nNote : ${note}/20 (${Q.score}/${tot}) — ${mention(note)}\nTemps : ${mmss(used)}\n\n`+lines.map((l,i)=>`${i+1}. ${l.ok?'✓':'✗'} ${l.q.type==='loc'?'Où se trouve : '+l.q.a.fr:l.q.prompt}\n   Réponse : ${l.given}${l.ok?'':' | Correct : '+l.good}`).join('\n');
+  view.innerHTML=`${header('Résultat de l\'examen')}<div class="card" style="max-width:900px"><p class="crumb">${esc(th)} · ${tot} questions · temps ${mmss(used)}</p><p class="prompt" style="font-size:2.6rem;margin:4px 0">${note} / 20</p><p style="margin:0 0 6px"><b>${mention(note)}</b> · ${Q.score} bonnes réponses sur ${tot} · meilleur : ${S.best[key]} / ${tot}</p>
+  <div class="btns noprint"><button class="btn pri" id="again">Nouvel examen</button><button class="btn" id="cp">Copier le résultat</button><button class="btn" id="pr">Imprimer</button><button class="btn" id="chg">Changer de thème</button><span id="cpm" style="color:var(--mute);align-self:center"></span></div>
+  <h3>Correction</h3><table class="stack"><thead><tr><th>N°</th><th>Question</th><th>Votre réponse</th><th>Bonne réponse</th></tr></thead><tbody>${lines.map((l,i)=>`<tr><td class="nb" style="color:${l.ok?'#2f8f4e':'var(--red)'}">${i+1} ${l.ok?'✓':'✗'}</td><td>${esc(l.q.type==='loc'?'Où se trouve : '+l.q.a.fr:l.q.prompt)}</td><td>${esc(l.given)}</td><td>${l.ok?'':esc(l.good)}</td></tr>`).join('')}</tbody></table></div>`;
+  bindSearch();document.getElementById('again').onclick=()=>{Q=makeQuiz();vQuiz()};document.getElementById('chg').onclick=()=>{Q=null;vQuiz()};
+  document.getElementById('pr').onclick=()=>{try{window.print()}catch(e){}document.getElementById('cpm').textContent="Si l'impression ne s'ouvre pas, utilisez « Copier le résultat »."};
+  document.getElementById('cp').onclick=async()=>{try{await navigator.clipboard.writeText(txt);document.getElementById('cpm').textContent='Résultat copié.'}catch(e){document.getElementById('cpm').textContent='Copie refusée par le navigateur.'}};return}
  if(Q.done){const tot=Q.qs.length,key=bestKey();if(S.best[key]==null||Q.score>S.best[key]){S.best[key]=Q.score;store.set('best',S.best)}
   view.innerHTML=`${header('Résultat')}<div class="q card"><p class="prompt" style="font-size:2.4rem">${Q.score} / ${tot}</p><p style="color:var(--mute)">Meilleur score sur ce thème : ${S.best[key]} / ${tot}</p>
   ${Q.miss.length?`<h3>À revoir</h3><div class="list">${Q.miss.map(a=>rowHTML(a)).join('')}</div>`:'<p>Sans faute.</p>'}<div class="btns"><button class="btn pri" id="again">Rejouer</button><button class="btn" id="chg">Changer de thème</button></div></div>`;
   bindSearch();bindRows();document.getElementById('again').onclick=()=>{Q=makeQuiz();vQuiz()};document.getElementById('chg').onclick=()=>{Q=null;vQuiz()};return}
  const q=Q.qs[Q.i];
- view.innerHTML=`${header('Quiz')}<div class="q"><div style="display:flex;justify-content:space-between;color:var(--mute)"><span>Question ${Q.i+1} sur ${Q.qs.length}</span><span>Score ${Q.score}</span></div><div class="bar"><i style="width:${Q.i/Q.qs.length*100}%"></i></div>
+ view.innerHTML=`${header('Quiz')}<div class="q"><div style="display:flex;justify-content:space-between;color:var(--mute)"><span>Question ${Q.i+1} sur ${Q.qs.length}</span><span>${Q.exam?`Temps restant <b id="chr">${mmss(Q.deadline-Date.now())}</b>`:`Score ${Q.score}`}</span></div><div class="bar"><i style="width:${Q.i/Q.qs.length*100}%"></i></div>
  <p class="crumb">${{lat:'Nom latin',def:'Quelle structure correspond à cette définition ?',sys:'Système',loc:'Localisation'}[q.type]}</p><p class="prompt">${esc(q.prompt)}</p>${q.type==='loc'?`<div class="card" style="height:min(56vh,480px);padding:6px;margin-top:10px">${bodySVG(new Set([q.a.s.id]),false,null,q.pts.map((b,i)=>mark(b.x,b.y,i+1)).join(''))}</div>`:''}
- <div class="opts" id="opts">${q.opts.map((o,i)=>`<button data-i="${i}">${esc(o.t)}</button>`).join('')}</div><div id="fb"></div></div>`;bindSearch();
+ <div class="opts" id="opts">${q.opts.map((o,i)=>`<button data-i="${i}">${esc(o.t)}</button>`).join('')}</div><div id="fb"></div>${Q.exam?'<div class="btns"><button class="btn" id="skip">Passer</button><button class="btn" id="stop">Terminer l\'examen</button></div>':''}</div>`;bindSearch();
+ if(Q.exam){clearInterval(examTimer);examTimer=setInterval(()=>{const c=document.getElementById('chr');const r=Q.deadline-Date.now();if(!c||Q.done){clearInterval(examTimer);return}c.textContent=mmss(r);if(r<=60000)c.style.color='var(--red)';if(r<=0){Q.end=Q.deadline;finishExam();vQuiz()}},500);
+  const nextQ=()=>{Q.i++;if(Q.i>=Q.qs.length){Q.end=Date.now();finishExam()}vQuiz()};
+  document.getElementById('skip').onclick=()=>{Q.ans[Q.i]=-1;Q.miss.push(q.a);nextQ()};
+  document.getElementById('stop').onclick=e=>{if(e.target.dataset.c){Q.end=Date.now();finishExam();vQuiz()}else{e.target.dataset.c=1;e.target.textContent='Confirmer : terminer maintenant'}};
+  document.getElementById('opts').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const i=+b.dataset.i;Q.ans[Q.i]=i;if(q.opts[i].ok)Q.score++;else Q.miss.push(q.a);nextQ()};return}
  document.getElementById('opts').onclick=e=>{const b=e.target.closest('[data-i]');if(!b||q.answered)return;q.answered=true;const o=q.opts[+b.dataset.i];
   if(o.ok)Q.score++;else Q.miss.push(q.a);
   view.querySelectorAll('#opts button').forEach((x,i)=>{x.disabled=true;if(q.opts[i].ok)x.classList.add('ok');else if(x===b)x.classList.add('ko')});
@@ -529,7 +608,7 @@ function vSet(){
  const rz=document.getElementById('rz');rz.onclick=()=>{if(rz.dataset.c){S.favs.clear();saveFavs();S.best={};store.set('best',{});vSet()}else{rz.dataset.c=1;rz.textContent='Confirmer l\'effacement'}}}
 
 /* ---------- ROUTEUR ---------- */
-function route(){const h=location.hash.slice(1)||'accueil';cancelAnimationFrame(mvRaf);
+function route(){const h=location.hash.slice(1)||'accueil';cancelAnimationFrame(mvRaf);clearInterval(examTimer);
  const base=h.startsWith('atlas')?'atlas':h;drawNav(NAV.some(n=>n[0]===base)?base:'accueil');
  if(h.startsWith('atlas-'))vSystem(h.slice(6));else({atlas:vAtlas,modele:vModel,mouvements:vMov,quiz:vQuiz,favoris:vFav,fiches:vFiches,reglages:vSet}[h]||vHome)();
  }
