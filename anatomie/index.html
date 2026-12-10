@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Corpus · atlas d'anatomie</title>
-<meta name="claude:search" content="Application d'apprentissage de l'anatomie humaine en français avec noms latins. On y parcourt un atlas par systèmes (os, muscles, cœur, vaisseaux, nerfs, respiratoire, digestif, urinaire, reproducteur, peau, sens…), on explore un modèle du corps à calques cliquables de face et de dos, on regarde des mouvements articulaires animés, on se teste par quiz ou en mode examen chronométré noté sur 20, et on imprime des fiches de révision. Interface sombre ou claire façon planche anatomique, rouge artériel et bleu veineux.">
+<meta name="claude:search" content="Application d'apprentissage de l'anatomie humaine en français avec noms latins. On y parcourt un atlas par systèmes (os, muscles, cœur, vaisseaux, nerfs, respiratoire, digestif, urinaire, reproducteur, peau, sens…), on explore un modèle du corps à calques cliquables de face et de dos, on regarde des mouvements articulaires animés, on étudie le cœur, le rein et l'œil en coupe, on se teste par quiz ou en examen chronométré noté sur 20, partageable à une classe par un code, et on imprime des fiches de révision. Interface sombre ou claire façon planche anatomique, rouge artériel et bleu veineux.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -339,7 +339,9 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 const pri=a=>S.prefLat?a.la:a.fr, sec=a=>S.showLat?(S.prefLat?a.fr:a.la):'';
 const sysName=s=>S.prefLat?s.la:s.n;
-const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let rnd=Math.random;
+const seeded=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=rnd()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 function applyScale(){document.documentElement.style.setProperty('--scale',S.scale/100)}
 applyScale();
 
@@ -351,9 +353,10 @@ modele:'<circle cx="12" cy="4.5" r="2.5"/><path d="M12 7v8M7 10l5-2 5 2M9 21l3-6
 mouvements:'<path d="M5 19a9 9 0 0 1 14-11"/><path d="M15 4h5v5"/>',
 quiz:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14"/><circle cx="12" cy="17.3" r=".6"/>',
 favoris:'<path d="M12 3l2.7 5.6 6.1.8-4.4 4.3 1 6.1L12 17l-5.4 2.8 1-6.1L3.2 9.4l6.1-.8z"/>',
+coupes:'<circle cx="12" cy="12" r="8.5"/><path d="M5 17L19 7"/>',
 fiches:'<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/>',
 reglages:'<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>'};
-const NAV=[['accueil','Accueil'],['atlas','Atlas'],['modele','Modèle'],['mouvements','Mouvements'],['quiz','Quiz'],['favoris','Favoris'],['fiches','Fiches'],['reglages','Réglages']];
+const NAV=[['accueil','Accueil'],['atlas','Atlas'],['modele','Modèle'],['mouvements','Mouvements'],['coupes','Coupes'],['quiz','Quiz'],['favoris','Favoris'],['fiches','Fiches'],['reglages','Réglages']];
 const nav=document.getElementById('nav'),view=document.getElementById('view');
 function drawNav(cur){nav.innerHTML='<div class="logo">Corpus</div>'+NAV.map(([id,l])=>`<a href="#${id}" class="${cur===id?'on':''}" ${cur===id?'aria-current="page"':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[id]}</svg>${l}</a>`).join('')}
 
@@ -408,7 +411,7 @@ function vHome(){
  const n=ALL.length;
  view.innerHTML=`${header('Corpus, atlas d\'anatomie humaine')}
  <section class="home"><div><p class="lead">${n} structures en français et en latin, un modèle du corps à calques, des mouvements articulaires animés et des quiz. Tout est accessible, sans compte ni licence.</p>
- <div class="big"><a href="#atlas"><b>Atlas</b><span>${SYS.length} systèmes</span></a><a href="#fiches"><b>Fiches de révision</b><span>Tableaux et schémas numérotés</span></a><a href="#modele"><b>Modèle à calques</b><span>Face et dos, repères cliquables</span></a><a href="#mouvements"><b>Mouvements</b><span>${MOV.length} animations</span></a><a href="#quiz"><b>Quiz</b><span>Entraînement ou examen noté sur 20</span></a></div>
+ <div class="big"><a href="#atlas"><b>Atlas</b><span>${SYS.length} systèmes</span></a><a href="#coupes"><b>Organes en coupe</b><span>Cœur, rein, œil</span></a><a href="#fiches"><b>Fiches de révision</b><span>Tableaux et schémas numérotés</span></a><a href="#modele"><b>Modèle à calques</b><span>Face et dos, repères cliquables</span></a><a href="#mouvements"><b>Mouvements</b><span>${MOV.length} animations</span></a><a href="#quiz"><b>Quiz</b><span>Entraînement ou examen noté sur 20</span></a></div>
  <h3>Systèmes</h3><div class="chips">${SYS.map(s=>`<a class="chip" style="--sc:${s.c};text-decoration:none;color:inherit" href="#atlas-${s.id}"><i></i>${esc(sysName(s))}</a>`).join('')}</div></div>
  <a class="fig" href="#modele" aria-label="Ouvrir le modèle">${bodySVG(new Set(['os','art2','vei','ner']),false)}</a></section>
  <p class="note">Contenu pédagogique schématique : à compléter par un atlas de référence et l'enseignement de votre établissement.</p>`;bindSearch()}
@@ -527,9 +530,11 @@ const mmss=ms=>{const t=Math.max(0,Math.ceil(ms/1000));return `${t/60|0}:${Strin
 const QT=[['mix','Mélangé'],['lat','Nom latin'],['def','Définition'],['sys','Système'],['loc','Localiser sur le corps']];
 const bestKey=()=>(examMode?'exam:':'')+(quizType==='mix'?quizFilter:quizFilter+'-'+quizType);
 const mark=(x,y,n,c)=>`<g><circle cx="${x}" cy="${y}" r="8.5" fill="${c||'#1b2026'}" stroke="#fff" stroke-width="1.5"/><text x="${x}" y="${y+3.5}" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">${n}</text></g>`;
-function pool(){if(quizFilter==='fav')return ALL.filter(a=>S.favs.has(a.k));return quizFilter==='all'?ALL:ALL.filter(a=>a.s.id===quizFilter)}
-function makeQuiz(){const P0=pool().filter(a=>quizType!=='loc'||a.x!=null);if(P0.length<4)return null;
- const qs=shuffle([...P0]).slice(0,examMode?EXAM_N:10).map(a=>{const type=quizType!=='mix'?quizType:(a.x!=null&&Math.random()<.3?'loc':['lat','def','sys'][Math.random()*3|0]);
+function pool(f){if(f==='fav')return ALL.filter(a=>S.favs.has(a.k));return f==='all'?ALL:ALL.filter(a=>a.s.id===f)}
+const curCfg=()=>({filter:quizFilter,type:quizType,exam:examMode,n:examMode?EXAM_N:10,min:EXAM_MIN});
+function makeQuiz(cfg){cfg=cfg||curCfg();const P0=pool(cfg.filter).filter(a=>cfg.type!=='loc'||a.x!=null);if(P0.length<4)return null;
+ rnd=cfg.seed!=null?seeded(cfg.seed):Math.random;try{
+ const qs=shuffle([...P0]).slice(0,cfg.n).map(a=>{const type=cfg.type!=='mix'?cfg.type:(a.x!=null&&rnd()<.3?'loc':['lat','def','sys'][rnd()*3|0]);
   const others=shuffle(ALL.filter(b=>b!==a&&(type==='sys'?b.s!==a.s:true)));
   if(type==='loc'){const pk=[a];for(const b of shuffle(ALL.filter(b=>b!==a&&b.x!=null)).sort((u,v)=>(v.s===a.s)-(u.s===a.s))){if(pk.length===4)break;if(pk.every(c=>Math.hypot(c.x-b.x,c.y-b.y)>14))pk.push(b)}
    const sh=shuffle(pk);return{a,type,prompt:`Où se trouve : ${a.fr} ?`,pts:sh,opts:sh.map((b,i)=>({t:'Repère '+(i+1),ok:b===a}))}}
@@ -537,27 +542,54 @@ function makeQuiz(){const P0=pool().filter(a=>quizType!=='loc'||a.x!=null);if(P0
   const same=shuffle(others.filter(b=>b.s===a.s)),rest=others.filter(b=>b.s!==a.s),pick=[...same,...rest].slice(0,3);
   if(type==='lat')return{a,type,prompt:`Nom latin de : ${a.fr}`,opts:shuffle([a,...pick]).map(b=>({t:b.la,ok:b===a}))};
   return{a,type,prompt:a.d,opts:shuffle([a,...pick]).map(b=>({t:b.fr,ok:b===a}))}});
- return{qs,i:0,score:0,miss:[],done:false,exam:examMode,ans:[],deadline:examMode?Date.now()+EXAM_MIN*60000:0}}
+ return{qs,i:0,score:0,miss:[],done:false,exam:cfg.exam,cfg,ans:[],deadline:cfg.exam?Date.now()+cfg.min*60000:0}}finally{rnd=Math.random}}
+/* code de classe : theme-type-nombre-minutes-graine (lettres, chiffres, tirets) */
+let joinCode='',clsTab='join',lastCode='';
+function parseCode(c){const p=String(c).trim().toLowerCase().replace(/\s+/g,'').split('-');if(p.length!==5)return null;const[f,t,n,m,sd]=p;
+ if(!(f==='all'||SYS.some(x=>x.id===f))||!QT.some(x=>x[0]===t)||![10,20,30].includes(+n)||!(+m>=1&&+m<=60)||!/^[a-z0-9]{3,8}$/.test(sd))return null;
+ return{filter:f,type:t,n:+n,min:+m,exam:true,seed:parseInt(sd,36),code:p.join('-')}}
+function keyText(cfg,qz){return `Corpus · corrigé de l'examen ${cfg.code}\n`+qz.qs.map((q,i)=>`${i+1}. ${q.type==='loc'?'Où se trouve : '+q.a.fr:q.prompt}\n   → ${q.opts.find(o=>o.ok).t}${q.type==='loc'?' ('+q.a.fr+')':''}`).join('\n')}
 function finishExam(){Q.qs.forEach((q,i)=>{if(Q.ans[i]==null){Q.ans[i]=-1;Q.miss.push(q.a)}});Q.done=true;clearInterval(examTimer)}
 function vQuiz(){
  const fl=[['all','Tout l\'atlas'],...SYS.map(s=>[s.id,s.n]),['fav','Mes favoris']];
  if(!Q){view.innerHTML=`${header('Quiz')}<div class="q"><p class="lead" style="color:var(--mute)">Dix questions tirées au hasard, avec la correction après chaque réponse. Choisissez un thème et un type de questions.</p>
   <label for="qsel"><b>Thème</b></label><select id="qsel" style="display:block;width:100%;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--panel);padding:0 12px;margin:6px 0 14px;font-size:16px">${fl.map(([v,l])=>`<option value="${v}" ${v===quizFilter?'selected':''}>${esc(l)}</option>`).join('')}</select>
   <label for="qtyp"><b>Type de questions</b></label><select id="qtyp" style="display:block;width:100%;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--panel);padding:0 12px;margin:6px 0 14px;font-size:16px">${QT.map(([v,l])=>`<option value="${v}" ${v===quizType?'selected':''}>${esc(l)}</option>`).join('')}</select><label class="row" style="margin-bottom:14px;cursor:pointer"><input type="checkbox" id="qex" ${examMode?'checked':''} style="width:22px;height:22px;accent-color:var(--acc)"><span class="t"><b>Mode examen</b><br><span style="color:var(--mute);font-size:.9rem">${EXAM_N} questions, ${EXAM_MIN} minutes, correction seulement à la fin, note sur 20.</span></span></label><p id="qbest" style="color:var(--mute);margin:0 0 14px"></p>
-  <button class="btn pri" id="go">Commencer</button><p id="qmsg" style="color:var(--red)"></p></div>`;bindSearch();
+  <button class="btn pri" id="go">Commencer</button><p id="qmsg" style="color:var(--red)"></p>
+  <h3 id="classe">Examen de classe</h3><div class="card"><div class="chips" style="margin-bottom:12px"><button class="chip" style="--sc:var(--acc)" data-tab="join" aria-pressed="${clsTab==='join'}">Je suis élève</button><button class="chip" style="--sc:var(--acc)" data-tab="make" aria-pressed="${clsTab==='make'}">Je suis enseignant</button></div>
+  ${clsTab==='join'?`<p style="margin:0 0 10px;color:var(--mute)">Saisissez le code donné par votre enseignant : tous les élèves reçoivent exactement les mêmes questions.</p>
+  <label for="jc"><b>Code de l'examen</b></label><input id="jc" value="${esc(joinCode)}" placeholder="ex. os-mix-20-15-k3f9" autocomplete="off" style="display:block;width:100%;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:0 12px;margin:6px 0 12px;font-size:16px">
+  <label for="jn"><b>Nom et prénom</b></label><input id="jn" value="${esc(store.get('eleve',''))}" autocomplete="name" style="display:block;width:100%;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:0 12px;margin:6px 0 12px;font-size:16px">
+  <button class="btn pri" id="jgo">Commencer l'examen</button><p id="jmsg" style="color:var(--red);margin:8px 0 0"></p>`
+  :`<p style="margin:0 0 10px;color:var(--mute)">Choisissez les réglages : un code est créé. Donnez-le aux élèves (tableau, WhatsApp). Chacun vous renvoie son résultat copié.</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">${[['ct','Thème',[['all','Tout l\'atlas'],...SYS.map(x=>[x.id,x.n])]],['cy','Type',QT],['cn','Questions',[['10','10'],['20','20'],['30','30']]],['cm','Durée',[5,10,15,20,30,45].map(v=>[v,v+' min'])]].map(([id,l,o])=>`<label><b>${l}</b><select id="${id}" style="display:block;width:100%;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 8px;margin-top:4px;font-size:16px">${o.map(([v,t])=>`<option value="${v}" ${(id==='cn'&&v==='20')||(id==='cm'&&v===15)?'selected':''}>${esc(t)}</option>`).join('')}</select></label>`).join('')}</div>
+  <div class="btns"><button class="btn pri" id="mk">Créer le code</button></div><div id="mkout"></div>`}</div></div>`;bindSearch();
+  view.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{clsTab=b.dataset.tab;vQuiz();document.getElementById('classe').scrollIntoView()});
+  if(clsTab==='join'){document.getElementById('jgo').onclick=()=>{const c=parseCode(document.getElementById('jc').value),nm=document.getElementById('jn').value.trim(),m=document.getElementById('jmsg');
+   if(!c){m.textContent='Code invalide. Vérifiez qu\'il a bien la forme theme-type-nombre-minutes-xxxx.';return}if(!nm){m.textContent='Indiquez votre nom pour que l\'enseignant reconnaisse votre copie.';return}
+   store.set('eleve',nm);c.cls={code:c.code,name:nm};Q=makeQuiz(c);if(!Q){m.textContent='Ce code ne donne pas assez de questions.';return}vQuiz()}}
+  else document.getElementById('mk').onclick=()=>{const g=id=>document.getElementById(id).value;let sd='';for(let i=0;i<4;i++)sd+='abcdefghjkmnpqrstuvwxyz23456789'[Math.random()*31|0];
+   const c=parseCode([g('ct'),g('cy'),g('cn'),g('cm'),sd].join('-')),qz=makeQuiz(c),o=document.getElementById('mkout');
+   if(!qz){o.innerHTML='<p style="color:var(--red)">Pas assez de structures pour ce thème et ce type.</p>';return}lastCode=c.code;const kt=keyText(c,qz);
+   o.innerHTML=`<p class="crumb" style="margin-top:16px">Code à donner aux élèves</p><p class="prompt" style="font-size:clamp(1.4rem,5vw,2.2rem);letter-spacing:.02em;margin:0;overflow-wrap:anywhere">${esc(c.code)}</p>
+   <p style="color:var(--mute);margin:6px 0 0">${qz.qs.length} questions · ${c.min} minutes · les élèves l'entrent dans « Je suis élève ».</p>
+   <div class="btns"><button class="btn" id="ck">Copier le code</button><button class="btn" id="cc">Copier le corrigé</button><span id="cmsg" style="color:var(--mute);align-self:center"></span></div>
+   <details style="margin-top:12px"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center"><b>Voir le corrigé</b></summary><table class="stack"><thead><tr><th>N°</th><th>Question</th><th>Bonne réponse</th></tr></thead><tbody>${qz.qs.map((q,i)=>`<tr><td class="nb">${i+1}</td><td>${esc(q.type==='loc'?'Où se trouve : '+q.a.fr:q.prompt)}</td><td>${esc(q.opts.find(x=>x.ok).t)}</td></tr>`).join('')}</tbody></table></details>`;
+   const cp=async(t,msg)=>{try{await navigator.clipboard.writeText(t);document.getElementById('cmsg').textContent=msg}catch(e){document.getElementById('cmsg').textContent='Copie refusée : recopiez le code affiché.'}};
+   document.getElementById('ck').onclick=()=>cp(c.code,'Code copié.');document.getElementById('cc').onclick=()=>cp(kt,'Corrigé copié.')};
   const sb=()=>{const b=S.best[bestKey()];document.getElementById('qbest').textContent=b!=null?`Meilleur score : ${b} / ${examMode?EXAM_N:10}`:'Pas encore joué.'};sb();
   document.getElementById('qex').onchange=e=>{examMode=e.target.checked;sb()};
   document.getElementById('qsel').onchange=e=>{quizFilter=e.target.value;sb()};document.getElementById('qtyp').onchange=e=>{quizType=e.target.value;sb()};
   document.getElementById('go').onclick=()=>{Q=makeQuiz();if(!Q){document.getElementById('qmsg').textContent='Il faut au moins 4 structures dans ce thème pour ce type de questions.';return}vQuiz()};return}
  if(Q.exam&&!Q.done&&Date.now()>=Q.deadline)finishExam();
- if(Q.done&&Q.exam){clearInterval(examTimer);const tot=Q.qs.length,key=bestKey(),note=Math.round(Q.score/tot*20*2)/2;if(!Q.saved){Q.saved=1;if(S.best[key]==null||Q.score>S.best[key]){S.best[key]=Q.score;store.set('best',S.best)}}
-  const th=fl.find(f=>f[0]===quizFilter)[1],used=Math.min(EXAM_MIN*60000,(Q.end||Date.now())-(Q.deadline-EXAM_MIN*60000));
+ if(Q.done&&Q.exam){clearInterval(examTimer);const tot=Q.qs.length,key=bestKey(),note=Math.round(Q.score/tot*20*2)/2,cl=Q.cfg.cls;if(!Q.saved&&!cl){Q.saved=1;if(S.best[key]==null||Q.score>S.best[key]){S.best[key]=Q.score;store.set('best',S.best)}}
+  const th=(fl.find(f=>f[0]===Q.cfg.filter)||['',''])[1],used=Math.min(Q.cfg.min*60000,(Q.end||Date.now())-(Q.deadline-Q.cfg.min*60000));
   const lines=Q.qs.map((q,i)=>{const a=Q.ans[i],ok=a>=0&&q.opts[a].ok;return{q,ok,given:a>=0?q.opts[a].t:'Sans réponse',good:q.opts.find(o=>o.ok).t}});
-  const txt=`Corpus · examen d'anatomie\nThème : ${th}\nNote : ${note}/20 (${Q.score}/${tot}) — ${mention(note)}\nTemps : ${mmss(used)}\n\n`+lines.map((l,i)=>`${i+1}. ${l.ok?'✓':'✗'} ${l.q.type==='loc'?'Où se trouve : '+l.q.a.fr:l.q.prompt}\n   Réponse : ${l.given}${l.ok?'':' | Correct : '+l.good}`).join('\n');
-  view.innerHTML=`${header('Résultat de l\'examen')}<div class="card" style="max-width:900px"><p class="crumb">${esc(th)} · ${tot} questions · temps ${mmss(used)}</p><p class="prompt" style="font-size:2.6rem;margin:4px 0">${note} / 20</p><p style="margin:0 0 6px"><b>${mention(note)}</b> · ${Q.score} bonnes réponses sur ${tot} · meilleur : ${S.best[key]} / ${tot}</p>
-  <div class="btns noprint"><button class="btn pri" id="again">Nouvel examen</button><button class="btn" id="cp">Copier le résultat</button><button class="btn" id="pr">Imprimer</button><button class="btn" id="chg">Changer de thème</button><span id="cpm" style="color:var(--mute);align-self:center"></span></div>
+  const txt=`Corpus · examen d'anatomie\n${cl?`Examen de classe : ${cl.code}\nÉlève : ${cl.name}\n`:''}Thème : ${th}\nNote : ${note}/20 (${Q.score}/${tot}) — ${mention(note)}\nTemps : ${mmss(used)}\n\n`+lines.map((l,i)=>`${i+1}. ${l.ok?'✓':'✗'} ${l.q.type==='loc'?'Où se trouve : '+l.q.a.fr:l.q.prompt}\n   Réponse : ${l.given}${l.ok?'':' | Correct : '+l.good}`).join('\n');
+  view.innerHTML=`${header('Résultat de l\'examen')}<div class="card" style="max-width:900px">${cl?`<p style="margin:0 0 4px"><b>${esc(cl.name)}</b> · examen de classe <b>${esc(cl.code)}</b></p>`:''}<p class="crumb">${esc(th)} · ${tot} questions · temps ${mmss(used)}</p><p class="prompt" style="font-size:2.6rem;margin:4px 0">${note} / 20</p><p style="margin:0 0 6px"><b>${mention(note)}</b> · ${Q.score} bonnes réponses sur ${tot} ${cl?'':` · meilleur : ${S.best[key]} / ${tot}`}</p>${cl?'<p style="margin:6px 0 0;color:var(--acc)"><b>Copiez le résultat et envoyez-le à votre enseignant.</b></p>':''}
+  <div class="btns noprint"><button class="btn${cl?'':' pri'}" id="again">${cl?'Refaire cet examen':'Nouvel examen'}</button><button class="btn${cl?' pri':''}" id="cp">Copier le résultat</button><button class="btn" id="pr">Imprimer</button><button class="btn" id="chg">Changer de thème</button><span id="cpm" style="color:var(--mute);align-self:center"></span></div>
   <h3>Correction</h3><table class="stack"><thead><tr><th>N°</th><th>Question</th><th>Votre réponse</th><th>Bonne réponse</th></tr></thead><tbody>${lines.map((l,i)=>`<tr><td class="nb" style="color:${l.ok?'#2f8f4e':'var(--red)'}">${i+1} ${l.ok?'✓':'✗'}</td><td>${esc(l.q.type==='loc'?'Où se trouve : '+l.q.a.fr:l.q.prompt)}</td><td>${esc(l.given)}</td><td>${l.ok?'':esc(l.good)}</td></tr>`).join('')}</tbody></table></div>`;
-  bindSearch();document.getElementById('again').onclick=()=>{Q=makeQuiz();vQuiz()};document.getElementById('chg').onclick=()=>{Q=null;vQuiz()};
+  bindSearch();document.getElementById('again').onclick=()=>{Q=makeQuiz(Q.cfg);vQuiz()};document.getElementById('chg').onclick=()=>{Q=null;vQuiz()};
   document.getElementById('pr').onclick=()=>{try{window.print()}catch(e){}document.getElementById('cpm').textContent="Si l'impression ne s'ouvre pas, utilisez « Copier le résultat »."};
   document.getElementById('cp').onclick=async()=>{try{await navigator.clipboard.writeText(txt);document.getElementById('cpm').textContent='Résultat copié.'}catch(e){document.getElementById('cpm').textContent='Copie refusée par le navigateur.'}};return}
  if(Q.done){const tot=Q.qs.length,key=bestKey();if(S.best[key]==null||Q.score>S.best[key]){S.best[key]=Q.score;store.set('best',S.best)}
@@ -578,6 +610,39 @@ function vQuiz(){
   view.querySelectorAll('#opts button').forEach((x,i)=>{x.disabled=true;if(q.opts[i].ok)x.classList.add('ok');else if(x===b)x.classList.add('ko')});
   document.getElementById('fb').innerHTML=`<div class="card" style="margin-top:14px"><b>${o.ok?'Exact.':'Pas tout à fait.'}</b> ${esc(q.a.fr)} — <span class="lat">${esc(q.a.la)}</span><p style="margin:6px 0 0">${esc(q.a.d)}</p><div class="btns"><button class="btn pri" id="nx">${Q.i+1<Q.qs.length?'Question suivante':'Voir le résultat'}</button></div></div>`;
   const nx=document.getElementById('nx');nx.focus();nx.onclick=()=>{Q.i++;if(Q.i>=Q.qs.length)Q.done=true;vQuiz()}}}
+
+/* ---------- ORGANES EN COUPE ---------- */
+const pyr=(cx,cy)=>[-70,-35,0,35,70].map(a=>{const r=x=>x*Math.PI/180,p=(R,d)=>`${(cx+R*Math.cos(r(d))).toFixed(1)} ${(cy+R*Math.sin(r(d))).toFixed(1)}`;return `<path d="M${p(52,a)}L${p(112,a-13)}Q${p(118,a)} ${p(112,a+13)}Z" fill="#8f3e33"/><circle cx="${(cx+46*Math.cos(r(a))).toFixed(1)}" cy="${(cy+46*Math.sin(r(a))).toFixed(1)}" r="9" fill="#f1dca8"/>`}).join('');
+const COUPES=[
+{id:'coeur',n:'Cœur',sub:'Coupe frontale, vue antérieure',c:'#a3243c',
+ svg:`<path d="M200 150C196 50 292 46 292 112V170" stroke="#d23b30" stroke-width="26" fill="none"/><path d="M170 160C160 96 120 82 96 92" stroke="#3f63b8" stroke-width="22" fill="none"/><path d="M120 24V150" stroke="#2d68c4" stroke-width="26"/><path d="M122 290V366" stroke="#2d68c4" stroke-width="28"/>
+ <path d="M312 156L376 136M312 196L376 210" stroke="#d9524a" stroke-width="11"/><ellipse cx="125" cy="190" rx="50" ry="48" fill="#6f8fcf"/><ellipse cx="266" cy="176" rx="52" ry="40" fill="#e27a70"/>
+ <path d="M92 226Q98 326 202 344L206 230Z" fill="#5d7fc4"/><path d="M206 226L202 344Q336 336 324 220Z" fill="#a3243c"/><path d="M224 240L218 318Q300 312 302 240Z" fill="#e8857a"/><path d="M205 232L201 340" stroke="#7d1a2c" stroke-width="12"/>
+ <path d="M104 228L178 232M234 214L296 216" stroke="#fff" stroke-width="5" stroke-dasharray="10 5"/><path d="M186 150h28M156 156h26" stroke="#fff" stroke-width="5"/>
+ <path d="M246 218L258 286M272 218L266 286" stroke="#f5d6c8" stroke-width="1.6"/><ellipse cx="262" cy="296" rx="11" ry="15" fill="#7d1a2c"/>`,
+ parts:[['Oreillette droite','Atrium dextrum',"Reçoit le sang pauvre en oxygène des veines caves et du sinus coronaire.",125,190],['Ventricule droit','Ventriculus dexter',"Paroi fine ; propulse le sang vers les poumons.",150,296],['Oreillette gauche','Atrium sinistrum',"Reçoit le sang oxygéné des veines pulmonaires.",262,168],['Ventricule gauche','Ventriculus sinister',"Paroi trois fois plus épaisse que le droit ; propulse le sang dans l'aorte.",280,270],['Septum interventriculaire','Septum interventriculare',"Cloison musculaire entre les deux ventricules.",203,300],['Valve tricuspide','Valva atrioventricularis dextra',"Trois cuspides entre oreillette et ventricule droits.",142,230],['Valve mitrale','Valva atrioventricularis sinistra',"Deux cuspides entre oreillette et ventricule gauches.",265,215],['Valve aortique','Valva aortae',"Trois valvules semi-lunaires à l'entrée de l'aorte.",200,150],['Valve pulmonaire','Valva trunci pulmonalis',"Trois valvules semi-lunaires à l'entrée du tronc pulmonaire.",168,156],['Aorte','Aorta',"Reçoit le sang du ventricule gauche ; la crosse donne les artères de la tête et des bras.",246,58],['Tronc pulmonaire','Truncus pulmonalis',"Conduit le sang du ventricule droit vers les deux poumons.",112,90],['Veine cave supérieure','Vena cava superior',"Ramène le sang de la moitié supérieure du corps.",120,40],['Veine cave inférieure','Vena cava inferior',"Ramène le sang de la moitié inférieure du corps.",122,350],['Veines pulmonaires','Venae pulmonales',"Ramènent le sang oxygéné des poumons à l'oreillette gauche.",360,140],['Cordages tendineux','Chordae tendineae',"Filaments qui empêchent les valves de se retourner vers les oreillettes.",250,252],['Muscle papillaire','Musculus papillaris',"Saillie musculaire du ventricule où s'attachent les cordages.",262,302]]},
+{id:'rein',n:'Rein',sub:'Coupe frontale du rein',c:'#b5527a',
+ svg:`<path d="M40 170L170 180" stroke="#d23b30" stroke-width="10"/><path d="M40 206L168 200" stroke="#2d68c4" stroke-width="12"/>
+ <path d="M200 30C330 30 362 150 352 200C342 300 282 350 200 345C140 340 118 300 158 252C176 230 176 150 160 130C120 90 130 30 200 30Z" fill="#c8735e" stroke="#6b2e24" stroke-width="5"/>
+ ${pyr(215,190)}<path d="M236 150Q208 190 236 230Q192 226 172 214Q160 200 172 184Q192 158 236 150Z" fill="#f1dca8"/><path d="M170 208Q150 262 162 372" stroke="#f1dca8" stroke-width="13" fill="none"/>`,
+ parts:[['Capsule fibreuse','Capsula fibrosa',"Enveloppe conjonctive résistante qui entoure le rein.",200,32],['Cortex rénal','Cortex renalis',"Zone externe granuleuse ; contient les glomérules (filtration du sang).",338,196],['Pyramide rénale','Pyramis renalis',"Zone de la médulla en triangle ; contient les tubules et tubes collecteurs.",300,190],['Colonne rénale','Columna renalis',"Prolongement du cortex entre deux pyramides ; laisse passer les vaisseaux.",292,218],['Papille rénale','Papilla renalis',"Sommet de la pyramide d'où l'urine s'écoule dans un calice.",265,190],['Calice rénal','Calix renalis',"Petite coupe qui recueille l'urine d'une papille.",248,214],['Pelvis rénal','Pelvis renalis',"Bassinet : réunion des calices, en entonnoir vers l'uretère.",204,190],['Uretère','Ureter',"Conduit l'urine jusqu'à la vessie par des contractions.",158,320],['Artère rénale','Arteria renalis',"Branche de l'aorte ; le rein reçoit environ 20 % du débit cardiaque.",80,174],['Veine rénale','Vena renalis',"Ramène le sang filtré vers la veine cave inférieure.",80,204]]},
+{id:'oeil',n:'Œil',sub:'Coupe sagittale du bulbe de l\'œil',c:'#2a8c74',
+ svg:`<path d="M112.8 100A140 140 0 1 1 112.8 280" fill="#eef4f2" stroke="#f4f1ea" stroke-width="12"/><path d="M112.8 100A140 140 0 1 1 112.8 280" fill="none" stroke="color-mix(in srgb,var(--ink) 30%,transparent)" stroke-width="1"/>
+ <path d="M118 106A133 133 0 1 1 118 274" fill="none" stroke="#7a3b2e" stroke-width="6"/><path d="M124 112A126 126 0 1 1 124 268" fill="none" stroke="#e0a96d" stroke-width="5"/>
+ <path d="M112.8 100Q30 190 112.8 280" fill="#e8f6fa" stroke="#9fd3e3" stroke-width="6"/><path d="M116 112L122 172M116 268L122 208" stroke="#7b5034" stroke-width="9" stroke-linecap="round"/>
+ <ellipse cx="150" cy="190" rx="18" ry="44" fill="#d6eef5" stroke="#8fb9c7" stroke-width="2"/><ellipse cx="124" cy="112" rx="8" ry="12" fill="#7a3b2e"/><ellipse cx="124" cy="268" rx="8" ry="12" fill="#7a3b2e"/>
+ <path d="M128 120L148 148M128 260L148 232" stroke="#8fb9c7" stroke-width="1.5"/><path d="M350 230Q380 240 400 250" stroke="#e5c46a" stroke-width="30" fill="none"/><circle cx="353" cy="226" r="7" fill="#f6e3a0"/><circle cx="356" cy="190" r="4" fill="#c0392b"/>`,
+ parts:[['Cornée','Cornea',"Fenêtre transparente et bombée ; principale lentille de l'œil.",72,166],['Chambre antérieure','Camera anterior bulbi',"Espace entre cornée et iris rempli d'humeur aqueuse.",94,200],['Iris','Iris',"Diaphragme coloré qui règle la quantité de lumière.",118,140],['Pupille','Pupilla',"Orifice central de l'iris.",120,190],['Cristallin','Lens',"Lentille souple qui change de forme pour la mise au point (accommodation).",150,190],['Corps ciliaire','Corpus ciliare',"Muscle qui modifie la courbure du cristallin et sécrète l'humeur aqueuse.",124,108],['Zonule ciliaire','Zonula ciliaris',"Fibres qui suspendent le cristallin au corps ciliaire.",138,136],['Corps vitré','Corpus vitreum',"Gel transparent qui remplit la chambre postérieure du globe.",240,190],['Sclère','Sclera',"« Blanc de l'œil » : tunique fibreuse protectrice.",220,50],['Choroïde','Choroidea',"Tunique vasculaire pigmentée qui nourrit la rétine.",305,88],['Rétine','Retina',"Tunique nerveuse avec les photorécepteurs (cônes et bâtonnets).",302,288],['Fovéa','Fovea centralis',"Petite dépression riche en cônes : zone de vision la plus nette.",356,190],['Papille optique','Discus nervi optici',"Départ du nerf optique ; sans photorécepteurs (« tache aveugle »).",353,226],['Nerf optique','Nervus opticus',"Transmet l'information visuelle vers l'encéphale.",388,248]]}];
+let cpIdx=0,cpSel=-1,cpHide=false;
+function vCoupes(){const C=COUPES[cpIdx];
+ view.innerHTML=`${header('Organes en coupe')}<div class="chips">${COUPES.map((c,i)=>`<button class="chip" style="--sc:${c.c}" data-c="${i}" aria-pressed="${i===cpIdx}">${esc(c.n)}</button>`).join('')}<button class="chip" style="--sc:var(--ink)" id="hid" aria-pressed="${cpHide}">Mode révision : cacher les noms</button></div>
+ <div class="model" style="--sc:${C.c}"><div><div class="stage" style="height:min(70vh,560px)"><svg viewBox="0 0 400 380" role="img" aria-label="${esc(C.n+' : '+C.sub)}">${C.svg}${C.parts.map((p,i)=>`<g class="pin${i===cpSel?' sel':''}" data-p="${i}" tabindex="0" role="button" aria-label="Repère ${i+1}"><circle cx="${p[3]}" cy="${p[4]}" r="${i===cpSel?12:10}" fill="#1b2026" stroke="#fff" stroke-width="2"/><text x="${p[3]}" y="${p[4]+4}" text-anchor="middle" style="font-size:11px;fill:#fff;stroke:none;font-weight:800">${i+1}</text></g>`).join('')}</svg></div><p class="crumb" style="margin-top:8px">${esc(C.sub)} · schéma simplifié</p></div>
+ <aside><div id="cpi"></div><div class="list" style="margin-top:12px">${C.parts.map((p,i)=>`<button class="row" data-p="${i}" style="min-height:48px;${i===cpSel?'border-color:'+C.c:''}"><b style="width:1.6em">${i+1}</b><span class="t">${cpHide&&i!==cpSel?'<span style="color:var(--mute)">Touchez pour révéler</span>':`<b>${esc(S.prefLat?p[1]:p[0])}</b> <span class="lat">${S.showLat?esc(S.prefLat?p[0]:p[1]):''}</span>`}</span></button>`).join('')}</div></aside></div>`;
+ bindSearch();
+ const p=C.parts[cpSel];document.getElementById('cpi').innerHTML=p?`<div class="card" style="--sc:${C.c}"><h2>${cpSel+1}. ${esc(S.prefLat?p[1]:p[0])}</h2><div class="lat">${esc(S.prefLat?p[0]:p[1])}</div><span class="sys">${esc(C.n)}</span><p style="margin:0">${esc(p[2])}</p></div>`:`<div class="card"><h2>Touchez un numéro</h2><p style="color:var(--mute);margin:0">${C.parts.length} structures sur ce schéma. Activez le mode révision pour cacher les noms et vous tester.</p></div>`;
+ view.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{cpIdx=+b.dataset.c;cpSel=-1;vCoupes()});
+ document.getElementById('hid').onclick=()=>{cpHide=!cpHide;vCoupes()};
+ view.querySelectorAll('[data-p]').forEach(b=>{b.onclick=()=>{cpSel=+b.dataset.p;vCoupes()};b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();b.onclick()}}})}
 
 /* ---------- FICHES DE RÉVISION ---------- */
 let ficheSys='all';
@@ -608,9 +673,10 @@ function vSet(){
  const rz=document.getElementById('rz');rz.onclick=()=>{if(rz.dataset.c){S.favs.clear();saveFavs();S.best={};store.set('best',{});vSet()}else{rz.dataset.c=1;rz.textContent='Confirmer l\'effacement'}}}
 
 /* ---------- ROUTEUR ---------- */
-function route(){const h=location.hash.slice(1)||'accueil';cancelAnimationFrame(mvRaf);clearInterval(examTimer);
+function route(){let h=location.hash.slice(1)||'accueil';cancelAnimationFrame(mvRaf);clearInterval(examTimer);
+ if(h.startsWith('classe-')){joinCode=h.slice(7);clsTab='join';if(!Q||Q.done)Q=null;h='quiz'}
  const base=h.startsWith('atlas')?'atlas':h;drawNav(NAV.some(n=>n[0]===base)?base:'accueil');
- if(h.startsWith('atlas-'))vSystem(h.slice(6));else({atlas:vAtlas,modele:vModel,mouvements:vMov,quiz:vQuiz,favoris:vFav,fiches:vFiches,reglages:vSet}[h]||vHome)();
+ if(h.startsWith('atlas-'))vSystem(h.slice(6));else({atlas:vAtlas,modele:vModel,mouvements:vMov,quiz:vQuiz,favoris:vFav,fiches:vFiches,coupes:vCoupes,reglages:vSet}[h]||vHome)();
  }
 addEventListener('hashchange',()=>{closeSheet();if(location.hash!=='#quiz')Q=Q&&!Q.done?Q:null;route();scrollTo(0,0)});
 route();
