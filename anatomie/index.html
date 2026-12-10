@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Corpus · atlas d'anatomie</title>
-<meta name="claude:search" content="Application d'apprentissage de l'anatomie humaine en français avec noms latins. On y parcourt un atlas par systèmes (os, articulations, muscles, cœur, artères, veines, nerfs, lymphoïde, endocrine), on explore un modèle du corps à calques cliquables, on regarde des mouvements articulaires animés et on se teste par quiz. Interface sombre ou claire façon planche anatomique, rouge artériel et bleu veineux.">
+<meta name="claude:search" content="Application d'apprentissage de l'anatomie humaine en français avec noms latins. On y parcourt un atlas par systèmes (os, muscles, cœur, vaisseaux, nerfs, respiratoire, digestif, urinaire, endocrine…), on explore un modèle du corps à calques cliquables, on regarde des mouvements articulaires animés, on se teste par quiz, y compris en localisant les organes, et on imprime des fiches de révision. Interface sombre ou claire façon planche anatomique, rouge artériel et bleu veineux.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -92,6 +92,11 @@ header.top h1{font-size:clamp(1.6rem,3.4vw,2.5rem);line-height:1.05;margin:0;fle
 input[type=range]{width:100%;accent-color:var(--acc);height:44px}
 .q{max-width:720px}
 .opts{display:grid;gap:10px;margin-top:16px}
+.q .card svg{width:100%;height:100%}
+.fiche{break-after:page;margin-bottom:34px}.fiche .fhead{display:grid;grid-template-columns:200px minmax(0,1fr);gap:18px;align-items:start}.fiche .ff{height:400px;background:var(--panel);border:1px solid var(--line);border-radius:14px}.fiche .ff svg{width:100%;height:100%}
+table{border-collapse:collapse;width:100%;background:var(--panel)}th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top;font-size:.92rem}th{font-size:.8rem;color:var(--mute)}td.nb{width:2.2em;font-weight:800}
+@media(max-width:700px){.fiche .fhead{grid-template-columns:minmax(0,1fr)}.fiche .ff{height:300px}}
+@media print{nav.rail,header.top,.noprint,.note{display:none!important}.app{display:block}main{padding:0;max-width:none}body{background:#fff;color:#000}.fiche{margin:0}.fiche h2{margin-top:0}}
 .opts button{text-align:left;border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:14px 16px;min-height:52px;font-size:1.02rem}
 .opts button.ok{border-color:#2f8f4e;background:color-mix(in srgb,#2f8f4e 16%,var(--panel))}
 .opts button.ko{border-color:var(--red);background:color-mix(in srgb,var(--red) 14%,var(--panel))}
@@ -111,8 +116,10 @@ h3{font-size:1.15rem;margin:26px 0 10px}
  .logo{display:none}.rail a{flex:1 0 64px;font-size:.72rem;padding:6px 2px}
  .big{grid-template-columns:1fr}
 }
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute);font-size:.8rem;font-style:normal;font-weight:400}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <div class="app">
@@ -237,6 +244,38 @@ const SYS=[
 ['Îlots pancréatiques','Insulae pancreaticae',"Partie endocrine du pancréas ; insuline et glucagon.",134,226],
 ['Ovaires','Ovaria',"Gonades féminines ; œstrogènes et progestérone.",104,282],
 ['Testicules','Testes',"Gonades masculines ; testostérone.",120,318]]},
+{id:'res',n:'Système respiratoire',full:'Système respiratoire',la:'Systema respiratorium',c:'#2f9bb0',items:[
+['Cavité nasale','Cavitas nasi',"Réchauffe, humidifie et filtre l'air inspiré ; porte la muqueuse olfactive.",120,62],
+['Pharynx','Pharynx',"Carrefour aéro-digestif commun à l'air et aux aliments, derrière la bouche et le nez.",132,84],
+['Épiglotte','Epiglottis',"Lame cartilagineuse qui ferme le larynx pendant la déglutition.",110,90],
+['Larynx','Larynx',"Organe de la voix ; contient les cordes vocales, en avant du cou.",120,98],
+['Trachée','Trachea',"Tube de 10 à 12 cm renforcé d'anneaux cartilagineux en C, du larynx aux bronches.",120,120],
+['Bronches principales','Bronchi principales',"Division de la trachée en bronche droite (plus verticale) et gauche, à hauteur de T4–T5.",128,142],
+['Poumon droit','Pulmo dexter',"Trois lobes (supérieur, moyen, inférieur) ; plus large et plus court que le gauche.",96,170],
+['Poumon gauche','Pulmo sinister',"Deux lobes ; il porte l'incisure cardiaque où se loge le cœur.",146,172],
+['Plèvre','Pleura',"Double membrane séreuse qui entoure chaque poumon ; feuillets pariétal et viscéral."],
+['Alvéoles pulmonaires','Alveoli pulmonis',"Petits sacs terminaux où se font les échanges gazeux entre air et sang."]]},
+{id:'dig',n:'Système digestif',full:'Système digestif',la:'Systema digestorium',c:'#c9782b',items:[
+['Cavité orale','Cavitas oris',"Début du tube digestif : mastication, salive et formation du bol alimentaire.",120,76],
+['Glande parotide','Glandula parotidea',"Plus grosse glande salivaire, en avant de l'oreille.",100,72],
+['Œsophage','Oesophagus',"Conduit musculaire d'environ 25 cm, du pharynx à l'estomac, derrière la trachée.",124,134],
+['Foie','Hepar',"Plus grosse glande du corps ; produit la bile, stocke le glycogène, détoxifie le sang.",100,204],
+['Vésicule biliaire','Vesica biliaris',"Réservoir de la bile sous le foie ; se vide dans le duodénum après les repas.",110,218],
+['Estomac','Gaster',"Poche en J sous la coupole gauche du diaphragme ; brassage et digestion acide.",142,206],
+['Pancréas','Pancreas',"Glande mixte derrière l'estomac : sucs digestifs (exocrine) et insuline (endocrine).",130,226],
+['Duodénum','Duodenum',"Premier segment de l'intestin grêle, en C autour de la tête du pancréas.",114,232],
+['Intestin grêle','Intestinum tenue',"Environ 6 m (duodénum, jéjunum, iléum) ; absorption des nutriments.",122,256],
+['Côlon','Colon',"Gros intestin en cadre : ascendant, transverse, descendant, sigmoïde ; absorbe l'eau.",148,250],
+['Appendice vermiforme','Appendix vermiformis',"Diverticule du cæcum, en bas à droite de l'abdomen.",100,278],
+['Rectum','Rectum',"Dernière portion du gros intestin, avant le canal anal.",120,290]]},
+{id:'uri',n:'Système urinaire',full:'Système urinaire',la:'Systema urinarium',c:'#b5527a',items:[
+['Rein droit','Ren dexter',"Organe en haricot, rétropéritonéal ; un peu plus bas que le gauche à cause du foie.",104,244],
+['Rein gauche','Ren sinister',"Filtre le sang et produit l'urine ; environ un million de néphrons.",138,240],
+['Néphron','Nephronum',"Unité fonctionnelle du rein : glomérule et tubules."],
+['Pelvis rénal','Pelvis renalis',"Bassinet : entonnoir qui collecte l'urine des calices et la conduit à l'uretère.",110,246],
+['Uretère','Ureter',"Conduit de 25 à 30 cm qui mène l'urine du rein à la vessie.",108,272],
+['Vessie','Vesica urinaria',"Réservoir musculaire de l'urine, derrière la symphyse pubienne.",120,296],
+['Urètre','Urethra',"Canal d'évacuation de l'urine ; beaucoup plus long chez l'homme.",120,312]]},
 {id:'gen',n:'Généralités',full:'Généralités · repères',la:'Termini generales',c:'#5b6b7a',items:[
 ['Position anatomique','Positio anatomica',"Debout, face en avant, membres supérieurs le long du corps, paumes vers l'avant. Toutes les descriptions s'y réfèrent."],
 ['Plan sagittal médian','Planum medianum',"Plan vertical qui divise le corps en moitiés droite et gauche."],
@@ -271,8 +310,9 @@ modele:'<circle cx="12" cy="4.5" r="2.5"/><path d="M12 7v8M7 10l5-2 5 2M9 21l3-6
 mouvements:'<path d="M5 19a9 9 0 0 1 14-11"/><path d="M15 4h5v5"/>',
 quiz:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14"/><circle cx="12" cy="17.3" r=".6"/>',
 favoris:'<path d="M12 3l2.7 5.6 6.1.8-4.4 4.3 1 6.1L12 17l-5.4 2.8 1-6.1L3.2 9.4l6.1-.8z"/>',
+fiches:'<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/>',
 reglages:'<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>'};
-const NAV=[['accueil','Accueil'],['atlas','Atlas'],['modele','Modèle'],['mouvements','Mouvements'],['quiz','Quiz'],['favoris','Favoris'],['reglages','Réglages']];
+const NAV=[['accueil','Accueil'],['atlas','Atlas'],['modele','Modèle'],['mouvements','Mouvements'],['quiz','Quiz'],['favoris','Favoris'],['fiches','Fiches'],['reglages','Réglages']];
 const nav=document.getElementById('nav'),view=document.getElementById('view');
 function drawNav(cur){nav.innerHTML='<div class="logo">Corpus</div>'+NAV.map(([id,l])=>`<a href="#${id}" class="${cur===id?'on':''}" ${cur===id?'aria-current="page"':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[id]}</svg>${l}</a>`).join('')}
 
@@ -285,7 +325,7 @@ function bindSearch(){const q=document.getElementById('q'),r=document.getElement
  document.addEventListener('click',e=>{if(!e.target.closest('.search'))r.hidden=true});}
 
 /* ---------- MODÈLE DU CORPS (SVG schématique, vue antérieure) ---------- */
-function bodySVG(layers,interactive,sel){
+function bodySVG(layers,interactive,sel,extra){
  const L=l=>layers.has(l);
  const half=(inner)=>`<g>${inner}</g><g transform="translate(240 0) scale(-1 1)">${inner}</g>`;
  let o=`<svg viewBox="0 0 240 520" role="img" aria-label="Modèle schématique du corps humain, vue antérieure"><g id="zg">`;
@@ -308,17 +348,20 @@ function bodySVG(layers,interactive,sel){
  if(L('ner')) o+=`<g><ellipse cx="120" cy="40" rx="22" ry="17" fill="#e7a8a2" stroke="#b56a63"/><path d="M120 24V56M106 34q6 4 0 10M134 34q-6 4 0 10" stroke="#b56a63" fill="none"/><ellipse cx="128" cy="62" rx="9" ry="6" fill="#d98c86"/><path d="M120 58V262" stroke="#c99312" stroke-width="3.2"/></g><g stroke="#d9a514" fill="none" stroke-width="1.6" stroke-linecap="round">`+half(`<path d="M120 120L84 124L58 214L46 300"/><path d="M84 124L66 212L52 298"/><path d="M120 262L108 300L102 392L98 486"/><path d="M120 250L110 330"/><path d="M110 56L96 64"/>`)+`</g>`;
  if(L('lym')) o+=`<g fill="#4f9a3c"><ellipse cx="152" cy="212" rx="9" ry="6"/><path d="M112 124Q120 118 128 124L126 144L114 144Z" opacity=".8"/></g><g fill="#7bc95e">`+half(`<circle cx="106" cy="94" r="2.6"/><circle cx="104" cy="104" r="2.4"/><circle cx="82" cy="140" r="2.8"/><circle cx="86" cy="146" r="2.4"/><circle cx="108" cy="298" r="2.8"/><circle cx="112" cy="304" r="2.4"/>`)+`</g><path d="M118 252V140" stroke="#7bc95e" stroke-width="1.6" fill="none"/>`;
  if(L('end')) o+=`<g fill="#8a4fb5"><path d="M112 102Q120 112 128 102L128 110Q120 116 112 110Z"/><circle cx="120" cy="54" r="3"/><circle cx="130" cy="40" r="2.2"/>`+half(`<path d="M104 238q4-8 10-2z"/><circle cx="104" cy="282" r="3.4"/>`)+`<path d="M118 226q10-4 22 0q-10 6-22 0z"/></g>`;
+ if(L('res')) o+=`<g fill="#7cc6d4" opacity=".75" stroke="#2f9bb0">`+half(`<path d="M116 140Q84 138 80 176Q78 210 92 214Q112 210 114 190Z"/>`)+`</g><path d="M120 96V136M120 136L106 150M120 136L134 150" stroke="#2f9bb0" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M114 62Q120 56 126 62L124 74Q120 70 116 74Z" fill="#7cc6d4"/>`;
+ if(L('dig')) o+=`<g stroke="#a65d1c" stroke-width="1"><path d="M124 92V200" stroke="#c9782b" stroke-width="4" fill="none"/><path d="M84 196Q120 186 124 204Q112 226 86 220Z" fill="#a55234"/><path d="M128 200Q156 190 156 214Q150 232 128 226Z" fill="#e0a06a"/><path d="M122 226Q132 222 144 228" stroke="#d9b24a" stroke-width="5" fill="none"/><path d="M98 278V240Q98 236 120 238Q146 236 150 240V280L128 290" stroke="#c9782b" stroke-width="6" fill="none" stroke-linejoin="round"/><path d="M106 248q14 6 0 12q14 6 0 12q14 6 28 0q-14-6 0-12q-14-6 0-12" stroke="#e8b48a" stroke-width="3" fill="none"/><path d="M120 284V300" stroke="#a65d1c" stroke-width="4"/></g>`;
+ if(L('uri')) o+=`<g fill="#b5527a" stroke="#7d3354">`+half(`<path d="M100 234q-8 10 0 20q8 2 8-10q0-12-8-10z"/>`)+`</g><g stroke="#b5527a" stroke-width="1.8" fill="none">`+half(`<path d="M108 248Q110 274 116 292"/>`)+`</g><ellipse cx="120" cy="298" rx="10" ry="7" fill="#d98aa8" stroke="#7d3354"/><path d="M120 305V318" stroke="#b5527a" stroke-width="2"/>`;
  if(L('gen')) o+=`<g stroke="var(--mute)" stroke-dasharray="4 4" fill="none"><path d="M120 4V516"/><path d="M8 210H232"/></g><g font-size="8" fill="var(--mute)"><text x="124" y="12">plan sagittal médian</text><text x="10" y="204">plan transversal</text><text x="8" y="514">D</text><text x="226" y="514">G</text></g>`;
  if(interactive){ALL.filter(a=>a.x!=null&&layers.has(a.s.id)).forEach(a=>{const on=a.k===sel;
   o+=`<g class="pin${on?' sel':''}" data-k="${a.k}" tabindex="0" role="button" aria-label="${esc(a.fr)}"><circle cx="${a.x}" cy="${a.y}" r="${on?6:4.4}" fill="${a.s.c}"/>${on?`<text x="${a.x+(a.x>120?-8:8)}" y="${a.y+2.5}" text-anchor="${a.x>120?'end':'start'}">${esc(pri(a))}</text>`:''}</g>`})}
- return o+`</g></svg>`}
+ return o+(extra||'')+`</g></svg>`}
 
 /* ---------- VUES ---------- */
 function vHome(){
  const n=ALL.length;
  view.innerHTML=`${header('Corpus, atlas d\'anatomie humaine')}
  <section class="home"><div><p class="lead">${n} structures en français et en latin, un modèle du corps à calques, des mouvements articulaires animés et des quiz. Tout est accessible, sans compte ni licence.</p>
- <div class="big"><a href="#atlas"><b>Atlas</b><span>${SYS.length} systèmes</span></a><a href="#modele"><b>Modèle à calques</b><span>Repères cliquables</span></a><a href="#mouvements"><b>Mouvements</b><span>${MOV.length} animations</span></a><a href="#quiz"><b>Quiz</b><span>Nom latin, système, définition</span></a></div>
+ <div class="big"><a href="#atlas"><b>Atlas</b><span>${SYS.length} systèmes</span></a><a href="#fiches"><b>Fiches de révision</b><span>Tableaux et schémas numérotés</span></a><a href="#modele"><b>Modèle à calques</b><span>Repères cliquables</span></a><a href="#mouvements"><b>Mouvements</b><span>${MOV.length} animations</span></a><a href="#quiz"><b>Quiz</b><span>Nom latin, système, définition</span></a></div>
  <h3>Systèmes</h3><div class="chips">${SYS.map(s=>`<a class="chip" style="--sc:${s.c};text-decoration:none;color:inherit" href="#atlas-${s.id}"><i></i>${esc(sysName(s))}</a>`).join('')}</div></div>
  <a class="fig" href="#modele" aria-label="Ouvrir le modèle">${bodySVG(new Set(['os','art2','vei','ner']),false)}</a></section>
  <p class="note">Contenu pédagogique schématique : à compléter par un atlas de référence et l'enseignement de votre établissement.</p>`;bindSearch()}
@@ -419,11 +462,16 @@ function vMov(){cancelAnimationFrame(mvRaf);
  inf();last=performance.now();frame(last)}
 
 /* ---------- QUIZ ---------- */
-let quizFilter='all',Q=null;
+let quizFilter='all',quizType='mix',Q=null;
+const QT=[['mix','Mélangé'],['lat','Nom latin'],['def','Définition'],['sys','Système'],['loc','Localiser sur le corps']];
+const bestKey=()=>quizType==='mix'?quizFilter:quizFilter+'-'+quizType;
+const mark=(x,y,n,c)=>`<g><circle cx="${x}" cy="${y}" r="8.5" fill="${c||'#1b2026'}" stroke="#fff" stroke-width="1.5"/><text x="${x}" y="${y+3.5}" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">${n}</text></g>`;
 function pool(){if(quizFilter==='fav')return ALL.filter(a=>S.favs.has(a.k));return quizFilter==='all'?ALL:ALL.filter(a=>a.s.id===quizFilter)}
-function makeQuiz(){const P0=pool();if(P0.length<4)return null;
- const qs=shuffle([...P0]).slice(0,10).map(a=>{const type=['lat','def','sys'][Math.random()*3|0];
+function makeQuiz(){const P0=pool().filter(a=>quizType!=='loc'||a.x!=null);if(P0.length<4)return null;
+ const qs=shuffle([...P0]).slice(0,10).map(a=>{const type=quizType!=='mix'?quizType:(a.x!=null&&Math.random()<.3?'loc':['lat','def','sys'][Math.random()*3|0]);
   const others=shuffle(ALL.filter(b=>b!==a&&(type==='sys'?b.s!==a.s:true)));
+  if(type==='loc'){const pk=[a];for(const b of shuffle(ALL.filter(b=>b!==a&&b.x!=null)).sort((u,v)=>(v.s===a.s)-(u.s===a.s))){if(pk.length===4)break;if(pk.every(c=>Math.hypot(c.x-b.x,c.y-b.y)>14))pk.push(b)}
+   const sh=shuffle(pk);return{a,type,prompt:`Où se trouve : ${a.fr} ?`,pts:sh,opts:sh.map((b,i)=>({t:'Repère '+(i+1),ok:b===a}))}}
   if(type==='sys'){const sy=shuffle(SYS.filter(s=>s!==a.s)).slice(0,3);return{a,type,prompt:`À quel système appartient : ${a.fr} ?`,opts:shuffle([a.s,...sy]).map(s=>({t:s.full,ok:s===a.s}))}}
   const same=shuffle(others.filter(b=>b.s===a.s)),rest=others.filter(b=>b.s!==a.s),pick=[...same,...rest].slice(0,3);
   if(type==='lat')return{a,type,prompt:`Nom latin de : ${a.fr}`,opts:shuffle([a,...pick]).map(b=>({t:b.la,ok:b===a}))};
@@ -431,24 +479,39 @@ function makeQuiz(){const P0=pool();if(P0.length<4)return null;
  return{qs,i:0,score:0,miss:[],done:false}}
 function vQuiz(){
  const fl=[['all','Tout l\'atlas'],...SYS.map(s=>[s.id,s.n]),['fav','Mes favoris']];
- if(!Q){view.innerHTML=`${header('Quiz')}<div class="q"><p class="lead" style="color:var(--mute)">Dix questions tirées au hasard : nom latin, définition ou système. Choisissez un thème.</p>
-  <label for="qsel"><b>Thème</b></label><select id="qsel" style="display:block;width:100%;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--panel);padding:0 12px;margin:6px 0 14px;font-size:16px">${fl.map(([v,l])=>`<option value="${v}" ${v===quizFilter?'selected':''}>${esc(l)}${S.best[v]!=null?` (meilleur : ${S.best[v]}/10)`:''}</option>`).join('')}</select>
+ if(!Q){view.innerHTML=`${header('Quiz')}<div class="q"><p class="lead" style="color:var(--mute)">Dix questions tirées au hasard. Choisissez un thème et un type de questions.</p>
+  <label for="qsel"><b>Thème</b></label><select id="qsel" style="display:block;width:100%;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--panel);padding:0 12px;margin:6px 0 14px;font-size:16px">${fl.map(([v,l])=>`<option value="${v}" ${v===quizFilter?'selected':''}>${esc(l)}</option>`).join('')}</select>
+  <label for="qtyp"><b>Type de questions</b></label><select id="qtyp" style="display:block;width:100%;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--panel);padding:0 12px;margin:6px 0 14px;font-size:16px">${QT.map(([v,l])=>`<option value="${v}" ${v===quizType?'selected':''}>${esc(l)}</option>`).join('')}</select><p id="qbest" style="color:var(--mute);margin:0 0 14px"></p>
   <button class="btn pri" id="go">Commencer</button><p id="qmsg" style="color:var(--red)"></p></div>`;bindSearch();
-  document.getElementById('qsel').onchange=e=>quizFilter=e.target.value;
-  document.getElementById('go').onclick=()=>{Q=makeQuiz();if(!Q){document.getElementById('qmsg').textContent='Il faut au moins 4 structures dans ce thème (ajoutez des favoris).';return}vQuiz()};return}
- if(Q.done){const tot=Q.qs.length,key=quizFilter;if(S.best[key]==null||Q.score>S.best[key]){S.best[key]=Q.score;store.set('best',S.best)}
+  const sb=()=>{const b=S.best[bestKey()];document.getElementById('qbest').textContent=b!=null?`Meilleur score : ${b} / 10`:'Pas encore joué.'};sb();
+  document.getElementById('qsel').onchange=e=>{quizFilter=e.target.value;sb()};document.getElementById('qtyp').onchange=e=>{quizType=e.target.value;sb()};
+  document.getElementById('go').onclick=()=>{Q=makeQuiz();if(!Q){document.getElementById('qmsg').textContent='Il faut au moins 4 structures dans ce thème pour ce type de questions.';return}vQuiz()};return}
+ if(Q.done){const tot=Q.qs.length,key=bestKey();if(S.best[key]==null||Q.score>S.best[key]){S.best[key]=Q.score;store.set('best',S.best)}
   view.innerHTML=`${header('Résultat')}<div class="q card"><p class="prompt" style="font-size:2.4rem">${Q.score} / ${tot}</p><p style="color:var(--mute)">Meilleur score sur ce thème : ${S.best[key]} / ${tot}</p>
   ${Q.miss.length?`<h3>À revoir</h3><div class="list">${Q.miss.map(a=>rowHTML(a)).join('')}</div>`:'<p>Sans faute.</p>'}<div class="btns"><button class="btn pri" id="again">Rejouer</button><button class="btn" id="chg">Changer de thème</button></div></div>`;
   bindSearch();bindRows();document.getElementById('again').onclick=()=>{Q=makeQuiz();vQuiz()};document.getElementById('chg').onclick=()=>{Q=null;vQuiz()};return}
  const q=Q.qs[Q.i];
  view.innerHTML=`${header('Quiz')}<div class="q"><div style="display:flex;justify-content:space-between;color:var(--mute)"><span>Question ${Q.i+1} sur ${Q.qs.length}</span><span>Score ${Q.score}</span></div><div class="bar"><i style="width:${Q.i/Q.qs.length*100}%"></i></div>
- <p class="crumb">${q.type==='lat'?'Nom latin':q.type==='def'?'Quelle structure correspond à cette définition ?':'Système'}</p><p class="prompt">${esc(q.prompt)}</p>
+ <p class="crumb">${{lat:'Nom latin',def:'Quelle structure correspond à cette définition ?',sys:'Système',loc:'Localisation'}[q.type]}</p><p class="prompt">${esc(q.prompt)}</p>${q.type==='loc'?`<div class="card" style="height:min(56vh,480px);padding:6px;margin-top:10px">${bodySVG(new Set([q.a.s.id]),false,null,q.pts.map((b,i)=>mark(b.x,b.y,i+1)).join(''))}</div>`:''}
  <div class="opts" id="opts">${q.opts.map((o,i)=>`<button data-i="${i}">${esc(o.t)}</button>`).join('')}</div><div id="fb"></div></div>`;bindSearch();
  document.getElementById('opts').onclick=e=>{const b=e.target.closest('[data-i]');if(!b||q.answered)return;q.answered=true;const o=q.opts[+b.dataset.i];
   if(o.ok)Q.score++;else Q.miss.push(q.a);
   view.querySelectorAll('#opts button').forEach((x,i)=>{x.disabled=true;if(q.opts[i].ok)x.classList.add('ok');else if(x===b)x.classList.add('ko')});
   document.getElementById('fb').innerHTML=`<div class="card" style="margin-top:14px"><b>${o.ok?'Exact.':'Pas tout à fait.'}</b> ${esc(q.a.fr)} — <span class="lat">${esc(q.a.la)}</span><p style="margin:6px 0 0">${esc(q.a.d)}</p><div class="btns"><button class="btn pri" id="nx">${Q.i+1<Q.qs.length?'Question suivante':'Voir le résultat'}</button></div></div>`;
   const nx=document.getElementById('nx');nx.focus();nx.onclick=()=>{Q.i++;if(Q.i>=Q.qs.length)Q.done=true;vQuiz()}}}
+
+/* ---------- FICHES DE RÉVISION ---------- */
+let ficheSys='all';
+function ficheHTML(s){const list=ALL.filter(a=>a.s===s);let n=0;const nums=new Map();list.forEach(a=>{if(a.x!=null)nums.set(a.k,++n)});
+ const fig=n?`<div class="ff">${bodySVG(new Set([s.id]),false,null,list.filter(a=>a.x!=null).map(a=>mark(a.x,a.y,nums.get(a.k),s.c)).join(''))}</div>`:'';
+ return `<section class="fiche" style="--sc:${s.c}"><h2 style="font-size:1.6rem;margin:0 0 4px;color:${s.c}">${esc(s.full)}</h2><p class="lat" style="margin:0 0 12px">${esc(s.la)} · ${list.length} structures</p>
+ <div class="fhead" style="${n?'':'grid-template-columns:minmax(0,1fr)'}">${fig}<table class="stack"><thead><tr><th>N°</th><th>Français</th><th>Latin</th><th>Définition</th></tr></thead><tbody>${list.map(a=>`<tr><td class="nb">${nums.get(a.k)||'–'}</td><td><b>${esc(a.fr)}</b></td><td class="lat">${esc(a.la)}</td><td>${esc(a.d)}</td></tr>`).join('')}</tbody></table></div></section>`}
+function vFiches(){
+ const opts=[['all','Tous les systèmes'],...SYS.map(s=>[s.id,s.full])];
+ view.innerHTML=`${header('Fiches de révision')}<div class="noprint btns" style="margin:-6px 0 20px;align-items:center"><select id="fsel" aria-label="Système" style="height:44px;border-radius:12px;border:1px solid var(--line);background:var(--panel);padding:0 12px;font-size:16px">${opts.map(([v,l])=>`<option value="${v}" ${v===ficheSys?'selected':''}>${esc(l)}</option>`).join('')}</select><button class="btn pri" id="prt">Imprimer</button><span id="pmsg" style="color:var(--mute);font-size:.9rem"></span></div>
+ <div id="fl">${SYS.filter(s=>ficheSys==='all'||s.id===ficheSys).map(ficheHTML).join('')}</div>`;bindSearch();
+ document.getElementById('fsel').onchange=e=>{ficheSys=e.target.value;vFiches()};
+ document.getElementById('prt').onclick=()=>{try{window.print()}catch(e){}document.getElementById('pmsg').textContent="Si rien ne s'ouvre, ouvrez la version PDF des fiches ou ce fichier directement dans votre navigateur pour l'imprimer."}}
 
 /* ---------- RÉGLAGES ---------- */
 function vSet(){
@@ -468,7 +531,7 @@ function vSet(){
 /* ---------- ROUTEUR ---------- */
 function route(){const h=location.hash.slice(1)||'accueil';cancelAnimationFrame(mvRaf);
  const base=h.startsWith('atlas')?'atlas':h;drawNav(NAV.some(n=>n[0]===base)?base:'accueil');
- if(h.startsWith('atlas-'))vSystem(h.slice(6));else({atlas:vAtlas,modele:vModel,mouvements:vMov,quiz:vQuiz,favoris:vFav,reglages:vSet}[h]||vHome)();
+ if(h.startsWith('atlas-'))vSystem(h.slice(6));else({atlas:vAtlas,modele:vModel,mouvements:vMov,quiz:vQuiz,favoris:vFav,fiches:vFiches,reglages:vSet}[h]||vHome)();
  }
 addEventListener('hashchange',()=>{closeSheet();if(location.hash!=='#quiz')Q=Q&&!Q.done?Q:null;route();scrollTo(0,0)});
 route();
