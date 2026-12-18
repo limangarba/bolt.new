@@ -31,3 +31,15 @@ _worker.bundle
 
 # Arena skill run outputs
 .arena/
+
+# Ruflo local secrets and runtime data
+.env
+.env.local
+.env.*.local
+.claude-flow/data/
+.claude-flow/logs/
+.claude-flow/sessions/
+
+# Ruflo : bases de mémoire locales (binaires, peuvent contenir des extraits de prompts)
+.swarm/
+.claude/settings.json.bak-*
