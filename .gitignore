@@ -39,6 +39,11 @@ _worker.bundle
 .claude-flow/data/
 .claude-flow/logs/
 .claude-flow/sessions/
+# Ruflo: per-session policy state written by the hooks at startup
+.claude-flow/policy/
+.claude-flow/harness-active-policy.json
+.claude/proven-config.json
+.claude/.proven-config-version
 
 # Ruflo : bases de mémoire locales (binaires, peuvent contenir des extraits de prompts)
 .swarm/
