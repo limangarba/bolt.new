@@ -43,3 +43,9 @@ _worker.bundle
 # Ruflo : bases de mémoire locales (binaires, peuvent contenir des extraits de prompts)
 .swarm/
 .claude/settings.json.bak-*
+
+# Ruflo runtime state (per session, not versioned)
+.claude-flow/harness-active-policy.json
+.claude-flow/policy/
+.claude/.proven-config-version
+.claude/proven-config.json
