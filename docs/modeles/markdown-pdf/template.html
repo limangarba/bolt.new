@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="$if(lang)$$lang$$else$fr$endif$">
+<head>
+<meta charset="utf-8">
+<title>$title$</title>
+$for(css)$
+<link rel="stylesheet" href="$css$">
+$endfor$
+<style>
+  @page {
+    @top-left, @top-right, @bottom-left, @bottom-right {
+      font-family: "Inter", "Segoe UI", Calibri, Arial, sans-serif; font-size: 8pt; color: #616e7c;
+    }
+    @bottom-right { content: "Page " counter(page) " / " counter(pages); }
+    @top-left  { content: "$title$"; }
+    @top-right { content: "$if(cabinet)$$cabinet$$else$Smart Consulting$endif$"; }
+    @bottom-left { content: "$if(confidentiel)$Document confidentiel$else$$if(reference)$Réf. $reference$$endif$$endif$"; }
+  }
+  @page :first {
+    @top-left { content: none; } @top-right { content: none; }
+    @bottom-left { content: none; } @bottom-right { content: none; }
+  }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <div class="cover-band"></div>
+  <div class="cover-brand">
+$if(logo)$
+    <img class="cover-logo" src="$logo$" alt="">
+$endif$
+    <div class="cover-firm">$if(cabinet)$$cabinet$$else$Smart Consulting$endif$</div>
+    <div class="cover-tagline">$if(slogan)$$slogan$$else$Fiscalité · Comptabilité · Ressources humaines · Management$endif$</div>
+  </div>
+  <div class="cover-main">
+$if(type)$
+    <div class="cover-type">$type$</div>
+$endif$
+    <h1 class="cover-title">$title$</h1>
+$if(subtitle)$
+    <div class="cover-subtitle">$subtitle$</div>
+$endif$
+  </div>
+  <table class="cover-meta">
+$if(client)$
+    <tr><th>Client</th><td>$client$</td></tr>
+$endif$
+$if(reference)$
+    <tr><th>Référence</th><td>$reference$</td></tr>
+$endif$
+$if(author)$
+    <tr><th>Rédigé par</th><td>$for(author)$$author$$sep$, $endfor$</td></tr>
+$endif$
+$if(date)$
+    <tr><th>Date</th><td>$date$</td></tr>
+$endif$
+$if(version)$
+    <tr><th>Version</th><td>$version$</td></tr>
+$endif$
+  </table>
+$if(confidentiel)$
+  <div class="cover-confidential">Document confidentiel — diffusion restreinte au destinataire</div>
+$endif$
+</section>
+
+$if(toc)$
+<nav class="toc">
+  <h2>Sommaire</h2>
+$table-of-contents$
+</nav>
+$endif$
+
+<main class="content">
+$body$
+</main>
+
+</body>
+</html>

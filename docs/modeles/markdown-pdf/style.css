@@ -1,0 +1,111 @@
+/* Smart Consulting — Markdown to PDF stylesheet.
+   Change the brand colours in :root only. */
+:root {
+  --brand: #0b3c5d;        /* navy: titles, bands */
+  --accent: #c8963e;       /* gold: rules, highlights */
+  --ink: #1f2933;          /* body text */
+  --muted: #616e7c;        /* captions, running heads */
+  --line: #d9dee3;         /* table borders */
+  --tint: #f3f6f9;         /* table stripes, boxes */
+  --font: "Inter", "Segoe UI", Calibri, "Helvetica Neue", Arial, sans-serif;
+}
+
+@page {
+  size: A4;
+  margin: 22mm 20mm 22mm 20mm;
+  @top-left, @top-right, @bottom-left, @bottom-right {
+    font-family: var(--font);
+    font-size: 8pt;
+    color: #616e7c;
+  }
+  @bottom-right { content: "Page " counter(page) " / " counter(pages); }
+}
+@page :first { margin: 0; }
+@page :first {
+  @top-left { content: none; } @top-right { content: none; }
+  @bottom-left { content: none; } @bottom-right { content: none; }
+}
+
+* { box-sizing: border-box; }
+html { font-family: var(--font); font-size: 10.5pt; color: var(--ink); line-height: 1.5; }
+body { margin: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+/* ---------- Cover ---------- */
+.cover {
+  position: relative; height: 297mm; padding: 30mm 22mm 25mm 30mm;
+  display: flex; flex-direction: column; break-after: page;
+}
+.cover-band { position: absolute; left: 0; top: 0; bottom: 0; width: 10mm; background: var(--brand); }
+.cover-band::after { content: ""; position: absolute; left: 10mm; top: 0; bottom: 0; width: 1.5mm; background: var(--accent); }
+.cover-logo { max-height: 22mm; max-width: 60mm; margin-bottom: 4mm; }
+.cover-firm { font-size: 15pt; font-weight: 700; color: var(--brand); letter-spacing: .02em; }
+.cover-tagline { font-size: 9pt; color: var(--muted); margin-top: 1mm; }
+.cover-main { margin-top: auto; margin-bottom: auto; }
+.cover-type { font-size: 10pt; font-weight: 600; text-transform: uppercase; letter-spacing: .12em; color: var(--accent); margin-bottom: 4mm; }
+.cover-title { font-size: 28pt; line-height: 1.15; font-weight: 700; color: var(--brand); margin: 0; text-wrap: balance; }
+.cover-subtitle { font-size: 13pt; color: var(--muted); margin-top: 5mm; text-wrap: balance; }
+.cover-meta { border-collapse: collapse; font-size: 9.5pt; border-top: 2px solid var(--accent); width: 100%; }
+.cover-meta th { text-align: left; font-weight: 600; color: var(--muted); padding: 2.2mm 6mm 2.2mm 0; width: 32mm; vertical-align: top; }
+.cover-meta td { padding: 2.2mm 0; border-bottom: 1px solid var(--line); }
+.cover-confidential { margin-top: 6mm; font-size: 8.5pt; font-weight: 600; color: #9b2c2c; text-transform: uppercase; letter-spacing: .08em; }
+
+/* ---------- Table of contents ---------- */
+.toc { break-after: page; }
+.toc h2 { margin-top: 0; }
+.toc ul { list-style: none; padding-left: 0; margin: 0; }
+.toc ul ul { padding-left: 6mm; }
+.toc li { margin: 1.4mm 0; }
+.toc > ul > li > a { font-weight: 600; }
+.toc a { color: var(--ink); text-decoration: none; }
+
+/* ---------- Headings ---------- */
+h1, h2, h3, h4 { color: var(--brand); line-height: 1.25; break-after: avoid; }
+.content h1 {
+  font-size: 18pt; margin: 0 0 6mm; padding-bottom: 2mm;
+  border-bottom: 2px solid var(--accent); break-before: page;
+}
+.content h1:first-child { break-before: auto; }
+h2 { font-size: 13.5pt; margin: 8mm 0 3mm; }
+h3 { font-size: 11.5pt; margin: 6mm 0 2mm; }
+h4 { font-size: 10.5pt; margin: 5mm 0 2mm; color: var(--ink); }
+p { margin: 0 0 3mm; orphans: 3; widows: 3; text-align: justify; hyphens: auto; }
+a { color: var(--brand); }
+strong { color: #102a43; }
+ul, ol { margin: 0 0 3mm; padding-left: 6mm; }
+li { margin: .8mm 0; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 6mm 0; }
+
+/* ---------- Tables ---------- */
+table { border-collapse: collapse; width: 100%; margin: 3mm 0 5mm; font-size: 9.5pt; break-inside: auto; }
+thead { display: table-header-group; }
+tr { break-inside: avoid; }
+th { background: var(--brand); color: #fff; font-weight: 600; text-align: left; padding: 2mm 2.5mm; }
+td { padding: 1.8mm 2.5mm; border-bottom: 1px solid var(--line); vertical-align: top; }
+tbody tr:nth-child(even) td { background: var(--tint); }
+td[style*="right"], th[style*="right"] { font-variant-numeric: tabular-nums; }
+table caption { caption-side: bottom; font-size: 8.5pt; color: var(--muted); text-align: left; padding-top: 1.5mm; }
+.cover-meta th { background: none; color: var(--muted); }
+.cover-meta tbody tr td, .cover-meta tr td { background: none; }
+
+/* ---------- Quotes = callout boxes ---------- */
+blockquote {
+  margin: 4mm 0; padding: 3mm 4mm; background: var(--tint);
+  border-left: 3px solid var(--accent); break-inside: avoid;
+}
+blockquote p:last-child { margin-bottom: 0; }
+
+/* ---------- Code, figures, footnotes ---------- */
+code { font-family: "DejaVu Sans Mono", Consolas, monospace; font-size: 9pt; background: var(--tint); padding: .2mm 1mm; }
+pre { background: var(--tint); padding: 3mm; font-size: 8.5pt; overflow-wrap: anywhere; white-space: pre-wrap; break-inside: avoid; }
+pre code { background: none; padding: 0; }
+figure { margin: 4mm 0; break-inside: avoid; text-align: center; }
+img { max-width: 100%; }
+figcaption { font-size: 8.5pt; color: var(--muted); margin-top: 1.5mm; }
+.footnotes { font-size: 8.5pt; color: var(--muted); }
+.footnotes hr { margin: 8mm 0 3mm; }
+
+/* ---------- Signature block (use ::: signature in Markdown) ---------- */
+.signature { margin: 12mm 0 0 auto; width: 70mm; text-align: center; break-inside: avoid; }
+.signature p { text-align: center; margin-bottom: 18mm; }
+.signature p:last-child { margin-bottom: 0; }
+.page-break { break-after: page; }
