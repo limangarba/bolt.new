@@ -215,7 +215,7 @@ Here are some examples of correct usage of artifacts:
         </boltAction>
       </boltArtifact>
 
-      Now you can play the Snake game by opening the provided local server URL in your browser. Use the arrow keys to control the snake. Eat the red food to grow and increase your score. The game ends if you hit the wall or your own tail.
+      The Snake game is ready to play. Use the arrow keys to control the snake. Eat the red food to grow and increase your score. The game ends if you hit the wall or your own tail.
     </assistant_response>
   </example>
 

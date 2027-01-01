@@ -1,16 +1,18 @@
 import { useStore } from '@nanostores/react';
-import type { Message } from 'ai';
-import { useChat } from 'ai/react';
+import { useChat } from '@ai-sdk/react';
+import { TextStreamChatTransport } from 'ai';
 import { useAnimate } from 'framer-motion';
-import { memo, useEffect, useRef, useState } from 'react';
+import { memo, useEffect, useMemo, useRef, useState } from 'react';
 import { cssTransition, toast, ToastContainer } from 'react-toastify';
 import { useMessageParser, usePromptEnhancer, useShortcuts, useSnapScroll } from '~/lib/hooks';
 import { useChatHistory } from '~/lib/persistence';
 import { chatStore } from '~/lib/stores/chat';
 import { workbenchStore } from '~/lib/stores/workbench';
+import type { Message } from '~/types/message';
 import { fileModificationsToHTML } from '~/utils/diff';
 import { cubicEasingFn } from '~/utils/easings';
 import { createScopedLogger, renderLogger } from '~/utils/logger';
+import { fromUIMessage, toUIMessage } from '~/utils/messages';
 import { BaseChat } from './BaseChat';
 
 const toastAnimation = cssTransition({
@@ -19,6 +21,15 @@ const toastAnimation = cssTransition({
 });
 
 const logger = createScopedLogger('Chat');
+
+const chatTransport = new TextStreamChatTransport({
+  api: '/api/chat',
+  prepareSendMessagesRequest: ({ messages }) => ({
+    body: {
+      messages: messages.map(fromUIMessage).map(({ role, content }) => ({ role, content })),
+    },
+  }),
+});
 
 export function Chat() {
   renderLogger.trace('Chat');
@@ -75,8 +86,16 @@ export const ChatImpl = memo(({ initialMessages, storeMessageHistory }: ChatProp
 
   const [animationScope, animate] = useAnimate();
 
-  const { messages, isLoading, input, handleInputChange, setInput, stop, append } = useChat({
-    api: '/api/chat',
+  const [input, setInput] = useState('');
+
+  const {
+    messages: uiMessages,
+    status,
+    stop,
+    sendMessage: sendChatMessage,
+  } = useChat({
+    transport: chatTransport,
+    messages: useMemo(() => initialMessages.map(toUIMessage), []),
     onError: (error) => {
       logger.error('Request failed\n\n', error);
       toast.error('There was an error processing your request');
@@ -84,8 +103,10 @@ export const ChatImpl = memo(({ initialMessages, storeMessageHistory }: ChatProp
     onFinish: () => {
       logger.debug('Finished streaming');
     },
-    initialMessages,
   });
+
+  const messages = useMemo(() => uiMessages.map(fromUIMessage), [uiMessages]);
+  const isLoading = status === 'submitted' || status === 'streaming';
 
   const { enhancingPrompt, promptEnhanced, enhancePrompt, resetEnhancer } = usePromptEnhancer();
   const { parsedMessages, parseMessages } = useMessageParser();
@@ -174,11 +195,9 @@ export const ChatImpl = memo(({ initialMessages, storeMessageHistory }: ChatProp
       /**
        * If we have file modifications we append a new user message manually since we have to prefix
        * the user input with the file modifications and we don't want the new user input to appear
-       * in the prompt. Using `append` is almost the same as `handleSubmit` except that we have to
-       * manually reset the input and we'd have to manually pass in file attachments. However, those
-       * aren't relevant here.
+       * in the prompt. The input has to be reset manually afterwards.
        */
-      append({ role: 'user', content: `${diff}\n\n${_input}` });
+      sendChatMessage({ text: `${diff}\n\n${_input}` });
 
       /**
        * After sending a new message we reset all modifications since the model
@@ -186,7 +205,7 @@ export const ChatImpl = memo(({ initialMessages, storeMessageHistory }: ChatProp
        */
       workbenchStore.resetAllFileModifications();
     } else {
-      append({ role: 'user', content: _input });
+      sendChatMessage({ text: _input });
     }
 
     setInput('');
@@ -211,7 +230,7 @@ export const ChatImpl = memo(({ initialMessages, storeMessageHistory }: ChatProp
       sendMessage={sendMessage}
       messageRef={messageRef}
       scrollRef={scrollRef}
-      handleInputChange={handleInputChange}
+      handleInputChange={(event) => setInput(event.target.value)}
       handleStop={abort}
       messages={messages.map((message, i) => {
         if (message.role === 'user') {
