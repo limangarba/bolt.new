@@ -51,6 +51,7 @@ export function usePromptEnhancer() {
         }
       } catch (error) {
         _error = error;
+        _input = originalInput;
         setInput(originalInput);
       } finally {
         if (_error) {
